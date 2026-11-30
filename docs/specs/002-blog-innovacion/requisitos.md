@@ -1,6 +1,6 @@
 # Requisitos — 002 Blog de Innovación
 
-Carril: estándar · Historia: H-014 · Aprobado por el Director: pendiente (se aprueba al revisar el Pull Request)
+Carril: estándar · Historia: H-014 · Aprobado por el Director: pendiente (se aprueba al revisar el Pull Request) · Revisor: aprobado en segunda ronda (2026-11-30)
 
 ## Historias
 
