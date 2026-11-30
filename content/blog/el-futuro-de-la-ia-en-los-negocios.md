@@ -50,7 +50,7 @@ Para actuar, un agente necesita acceso a tus sistemas. Ahí está la parte técn
 
 ## Los riesgos, dichos claramente
 
-Un agente que actúa también puede equivocarse actuando. Por eso, en ALEVITECH trabajamos con tres reglas:
+Un agente que actúa también puede equivocarse actuando. Por eso recomendamos tres reglas:
 
 - **Una persona aprueba lo que no tiene vuelta atrás.** Enviar una cotización, cobrar o borrar datos pasa por una confirmación humana.
 - **Todo queda registrado.** Cada acción del agente deja rastro: qué hizo, con qué datos y por qué.

@@ -26,7 +26,7 @@ Cambiar un texto en cien videos deja de ser un día de trabajo: se cambia el dat
 
 ## Las herramientas
 
-Dos herramientas hacen esto posible y las usamos a diario:
+Dos herramientas hacen esto posible:
 
 - **[Remotion](https://www.remotion.dev)** permite crear videos con React, la misma tecnología con la que se construyen interfaces web. Cada fotograma es un componente, así que textos, gráficos y animaciones se controlan con datos.
 - **[Blender](https://www.blender.org)** es una suite 3D libre y gratuita. Su [API de Python](https://docs.blender.org/api/current/) permite automatizar escenas: cambiar materiales, mover cámaras, reemplazar modelos y lanzar renders sin abrir la interfaz.
@@ -42,7 +42,7 @@ El video programático brilla cuando hay **muchas versiones de una misma idea**:
 - **Contenido recurrente:** resúmenes semanales, reportes animados o cápsulas con datos que cambian.
 - **Personalización:** videos con el nombre del cliente o de su empresa para propuestas comerciales.
 
-Si solo necesitas una pieza única, como una intro de marca o un comercial, la animación tradicional sigue siendo la mejor opción. Muchas veces la combinamos: una pieza principal hecha a mano y sus variaciones generadas por código.
+Si solo necesitas una pieza única, como una intro de marca o un comercial, la animación tradicional sigue siendo la mejor opción. Ambos enfoques también se combinan: una pieza principal hecha a mano y sus variaciones generadas por código.
 
 ## Cómo es el proceso
 

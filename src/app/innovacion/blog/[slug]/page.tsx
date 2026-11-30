@@ -146,7 +146,7 @@ export default async function ArticuloPage({ params }: PageProps<"/innovacion/bl
       <CtaBanda
         tono="cian"
         titulo="¿Te gustaría aplicarlo en tu empresa?"
-        texto="Cuéntanos tu caso y te proponemos un primer paso concreto, medible y sin riesgos."
+        texto="Cuéntanos tu caso y te proponemos un primer paso concreto y medible."
       >
         <ButtonLink href="/contacto">Conversemos</ButtonLink>
         <ButtonLink href="/innovacion/blog" variant="secundario">

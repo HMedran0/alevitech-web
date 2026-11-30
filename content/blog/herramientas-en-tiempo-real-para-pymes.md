@@ -41,7 +41,7 @@ El error más común es llenar la pantalla de gráficos porque se puede. Un tabl
 
 > Si un indicador no cambia ninguna decisión, sobra en el tablero.
 
-Por eso, antes de escribir una línea de código, hacemos con el cliente una lista corta: qué decide, cada cuánto y con qué dato. De ahí salen tres a seis indicadores principales, no cuarenta.
+Por eso, antes de escribir una línea de código, conviene hacer una lista corta: qué se decide, cada cuánto y con qué dato. Casi siempre bastan unos pocos indicadores principales, no cuarenta.
 
 ## Alertas: que el sistema te busque a ti
 
@@ -49,10 +49,10 @@ Revisar un tablero sigue siendo una tarea. El siguiente paso es que el sistema a
 
 ## Cómo empezar sin un proyecto gigante
 
-No hace falta reemplazar todo de una vez. Un camino razonable es:
+No hace falta reemplazar todo de una vez. Un camino razonable, que se ajusta a cada negocio, es:
 
-- **Semana 1:** identificar las decisiones clave y de dónde salen sus datos.
-- **Semanas 2 y 3:** conectar la fuente principal (por ejemplo, ventas) y publicar un tablero con pocos indicadores.
+- **Primero:** identificar las decisiones clave y de dónde salen sus datos.
+- **Luego:** conectar la fuente principal (por ejemplo, ventas) y publicar un tablero con pocos indicadores.
 - **Después:** sumar fuentes y alertas a medida que el equipo lo use de verdad.
 
 Así el tablero entrega valor desde el principio y crece con base en lo que realmente se consulta.
