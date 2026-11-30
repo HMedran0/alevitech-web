@@ -1,3 +1,5 @@
+import { cargarArticulos } from "@/lib/blog";
+
 export type AreaIcono = "agente" | "vision" | "analitica" | "tresd";
 
 export const AREAS: readonly {
@@ -36,37 +38,17 @@ export const AREAS: readonly {
   },
 ];
 
-/** Artículos del blog. Sin fecha ni enlace hasta que existan (H-014). */
-export const ARTICULOS: readonly {
-  categoria: string;
-  lectura: string;
-  titulo: string;
-  resumen: string;
-  imagen: string;
-  acento: "cian" | "chispa";
-}[] = [
-  {
-    categoria: "Inteligencia artificial",
-    lectura: "6 min",
-    titulo: "El futuro de la IA en los negocios: de chatbots a agentes",
-    resumen: "Qué cambia cuando la IA deja de responder y empieza a ejecutar tareas.",
-    imagen: "/images/innovacion/red-neuronal.png",
-    acento: "cian",
-  },
-  {
-    categoria: "Datos",
-    lectura: "5 min",
-    titulo: "Herramientas en tiempo real para pymes",
-    resumen: "Cómo un tablero bien diseñado reemplaza diez hojas de cálculo.",
-    imagen: "/images/portafolio/plataforma-gestion.png",
-    acento: "cian",
-  },
-  {
-    categoria: "Motion 3D",
-    lectura: "4 min",
-    titulo: "Video 3D programático: animación a escala",
-    resumen: "Plantillas 3D que generan cientos de versiones de un mismo video.",
-    imagen: "/images/portafolio/motion-3d.png",
-    acento: "chispa",
-  },
-];
+/**
+ * Artículos del blog para la sección de Innovación. Se leen de content/blog/*.md (spec 002);
+ * este export se mantiene para las invariantes protegidas (cada portada existe en /public).
+ * Solo para Server Components: usa el sistema de archivos.
+ */
+export const ARTICULOS = cargarArticulos().map((a) => ({
+  slug: a.slug,
+  categoria: a.categoria,
+  lectura: `${a.minutos} min`,
+  titulo: a.titulo,
+  resumen: a.resumen,
+  imagen: a.portada,
+  acento: a.acento,
+}));

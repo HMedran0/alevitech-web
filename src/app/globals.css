@@ -121,6 +121,59 @@
   .seccion {
     @apply py-[clamp(2.25rem,5vw,3.5rem)];
   }
+  /* Estilos de lectura de los artículos del blog (Markdown → HTML) */
+  .prosa {
+    @apply text-texto-2 text-[17px] leading-[1.75];
+  }
+  .prosa > * + * {
+    margin-top: 1.25em;
+  }
+  .prosa h2 {
+    @apply font-display text-texto mt-[2em] text-[clamp(1.5rem,1.3rem+0.8vw,1.875rem)] leading-tight font-bold;
+  }
+  .prosa h3 {
+    @apply font-display text-texto mt-[1.6em] text-[1.3rem] leading-snug font-semibold;
+  }
+  .prosa strong {
+    @apply text-texto font-semibold;
+  }
+  .prosa a {
+    @apply text-cian-claro decoration-cian/40 hover:text-chispa-clara hover:decoration-chispa-clara underline underline-offset-4;
+  }
+  .prosa ul,
+  .prosa ol {
+    @apply pl-6;
+  }
+  .prosa ul {
+    @apply marker:text-cian list-disc;
+  }
+  .prosa ol {
+    @apply marker:text-cian list-decimal marker:font-semibold;
+  }
+  .prosa li + li {
+    margin-top: 0.5em;
+  }
+  .prosa blockquote {
+    @apply border-chispa bg-superficie font-display text-texto border-l-4 py-4 pr-5 pl-5 text-[1.2rem] leading-snug font-medium;
+    border-radius: 0 0.75rem 0.75rem 0;
+  }
+  .prosa table {
+    @apply block w-full overflow-x-auto text-[15px];
+    border-collapse: collapse;
+  }
+  .prosa th,
+  .prosa td {
+    @apply border-linea border px-3.5 py-2.5 text-left align-top;
+  }
+  .prosa th {
+    @apply bg-superficie-2 text-texto font-semibold;
+  }
+  .prosa code {
+    @apply bg-superficie-2 rounded px-1.5 py-0.5 text-[0.9em];
+  }
+  .prosa hr {
+    @apply border-linea my-10;
+  }
   /* Loader de marca (ver src/components/marca/Loader.tsx) */
   .ldr-orbit {
     transform-origin: 80px 80px;

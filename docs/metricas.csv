@@ -1,2 +1,4 @@
 fecha,spec,tarea,carril,estimado_h,real_h,retrabajos,defectos_post
 2026-11-30,001,T1-T9 base del sitio (estructura LCD + 5 pantallas + responsive + loader),completo,6,1.5,1,0
+2026-11-30,002,T1-T7 blog de Innovación (lógica + 3 artículos + listado + artículo + SEO),estándar,4,1.5,1,0
+2026-11-30,—,fix título duplicado en páginas internas (encontrado en revisión 002),rápido,0.25,0.1,0,1

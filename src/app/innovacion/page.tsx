@@ -1,10 +1,12 @@
 import Image from "next/image";
+import { ArticuloCard } from "@/components/blog/ArticuloCard";
 import { NewsletterForm } from "@/components/contacto/NewsletterForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { Eyebrow } from "@/components/ui/SectionHeader";
-import { ARTICULOS, AREAS } from "@/content/innovacion";
+import { Eyebrow, SectionHeader } from "@/components/ui/SectionHeader";
+import { AREAS } from "@/content/innovacion";
+import { cargarArticulos } from "@/lib/blog";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -67,37 +69,19 @@ export default function InnovacionPage() {
       </section>
 
       <section className="contenedor seccion" aria-labelledby="blog-titulo">
-        <Eyebrow>Blog</Eyebrow>
-        <h2 id="blog-titulo" className="font-display text-h2 mt-2.5 mb-8 font-bold">
-          A la vanguardia tech
-        </h2>
+        <SectionHeader
+          eyebrow="Blog"
+          title="A la vanguardia tech"
+          link={{ href: "/innovacion/blog", label: "Ver todos los artículos" }}
+        />
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-6">
-          {ARTICULOS.map((a) => (
-            <li key={a.titulo}>
-              <Card className="flex h-full flex-col overflow-hidden">
-                <Image
-                  src={a.imagen}
-                  alt=""
-                  width={1500}
-                  height={1000}
-                  sizes="(min-width: 1240px) 390px, (min-width: 760px) 50vw, 100vw"
-                  className="aspect-video w-full bg-[#081321] object-cover"
-                />
-                <article className="flex flex-col gap-2.5 p-6">
-                  <span
-                    className={`text-[13px] font-semibold ${a.acento === "chispa" ? "text-chispa" : "text-cian"}`}
-                  >
-                    {a.categoria} · {a.lectura}
-                  </span>
-                  <h3 className="font-display text-[21px] leading-snug font-semibold">
-                    {a.titulo}
-                  </h3>
-                  <p className="text-apagado text-[15px] leading-relaxed">{a.resumen}</p>
-                  <span className="text-tenue mt-1 text-sm">Próximamente</span>
-                </article>
-              </Card>
-            </li>
-          ))}
+          {cargarArticulos()
+            .slice(0, 3)
+            .map((a) => (
+              <li key={a.slug}>
+                <ArticuloCard articulo={a} />
+              </li>
+            ))}
         </ul>
       </section>
 
