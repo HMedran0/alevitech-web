@@ -18,7 +18,7 @@ Un **tablero en tiempo real** resuelve ese problema: reúne los números importa
 
 Las hojas de cálculo son excelentes para empezar. El problema aparece cuando crecen:
 
-- **Versiones duplicadas.** "Ventas_final_v3_corregido.xlsx" circula por correo y nadie sabe cuál es la buena.
+- **Versiones duplicadas.** “Ventas_final_v3_corregido.xlsx” circula por correo y nadie sabe cuál es la buena.
 - **Errores de digitación.** Un número mal copiado se arrastra a todos los cálculos.
 - **Información tarde.** El reporte del mes llega cuando el mes ya terminó y no hay nada que corregir.
 - **Dependencia de una persona.** Si quien arma el archivo se enferma o se va, el reporte se detiene.

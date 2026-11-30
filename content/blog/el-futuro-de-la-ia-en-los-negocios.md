@@ -10,7 +10,7 @@ acento: cian
 estado: publicado
 ---
 
-Durante años, "usar inteligencia artificial" en una empresa significó poner un chatbot en la página web: una ventana que contesta preguntas frecuentes y, cuando no sabe, pide un correo. Fue un primer paso útil, pero limitado. Hoy la conversación es otra: la IA ya no solo **responde**, también **actúa**.
+Durante años, “usar inteligencia artificial” en una empresa significó poner un chatbot en la página web: una ventana que contesta preguntas frecuentes y, cuando no sabe, pide un correo. Fue un primer paso útil, pero limitado. Hoy la conversación es otra: la IA ya no solo **responde**, también **actúa**.
 
 A esa nueva forma de trabajar se le llama **agentes de IA**. En este artículo explicamos qué son, en qué se diferencian de un chatbot y cómo puede empezar una pyme sin arriesgar su operación.
 
@@ -22,12 +22,12 @@ Un modelo de lenguaje moderno entiende la intención aunque la pregunta esté ma
 
 Un **agente** va más allá: recibe un objetivo, decide qué pasos seguir y usa **herramientas** para cumplirlo. Esas herramientas pueden ser consultar el inventario, crear una cotización, agendar una visita o enviar un correo. El agente no reemplaza a tu equipo: hace el trabajo repetitivo y le deja a las personas las decisiones.
 
-| | Chatbot | Asistente con IA | Agente de IA |
-| --- | --- | --- | --- |
-| Entiende lenguaje natural | Poco | Sí | Sí |
-| Consulta tus datos | No | A veces | Sí |
-| Ejecuta acciones | No | No | Sí, con permisos |
-| Resuelve tareas de varios pasos | No | No | Sí |
+|                                 | Chatbot | Asistente con IA | Agente de IA     |
+| ------------------------------- | ------- | ---------------- | ---------------- |
+| Entiende lenguaje natural       | Poco    | Sí               | Sí               |
+| Consulta tus datos              | No      | A veces          | Sí               |
+| Ejecuta acciones                | No      | No               | Sí, con permisos |
+| Resuelve tareas de varios pasos | No      | No               | Sí               |
 
 ## Qué puede hacer un agente en una pyme
 
@@ -44,7 +44,7 @@ Lo común en todos: tareas que hoy consumen horas de alguien de tu equipo y sigu
 
 Para actuar, un agente necesita acceso a tus sistemas. Ahí está la parte técnica que más cuidado requiere:
 
-1. **Herramientas con permisos claros.** Cada acción que el agente puede hacer se define por separado: "consultar inventario" no es lo mismo que "modificar precios".
+1. **Herramientas con permisos claros.** Cada acción que el agente puede hacer se define por separado: “consultar inventario” no es lo mismo que “modificar precios”.
 2. **Datos propios.** El agente responde mejor cuando consulta tus documentos, catálogos y políticas, en lugar de inventar. A esta técnica se le conoce como RAG (generación aumentada por recuperación).
 3. **Estándares abiertos.** Protocolos como el [Model Context Protocol](https://modelcontextprotocol.io) permiten conectar un modelo con bases de datos, archivos y aplicaciones de forma ordenada y reutilizable.
 

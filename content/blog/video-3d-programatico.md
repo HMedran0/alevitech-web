@@ -14,7 +14,7 @@ Una animación 3D bien hecha llama la atención como pocas piezas de contenido. 
 
 Hacer cada versión a mano multiplica las horas. El **video programático** propone otra cosa: construir la animación una vez, como una plantilla, y dejar que el código genere todas las versiones.
 
-## Qué significa "programático"
+## Qué significa “programático”
 
 En la edición tradicional, cada video es un archivo que se modifica a mano en un programa de edición. En el enfoque programático, el video se describe con código y datos:
 
