@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { resumenContacto, validarContacto, type DatosContacto } from "@/lib/contacto";
+
+const OK: DatosContacto = {
+  nombre: "Ana Pérez",
+  correo: "ana@empresa.co",
+  telefono: "",
+  empresa: "",
+  servicios: ["ia"],
+  presupuesto: "Aún no lo sé",
+  mensaje: "Quiero automatizar cotizaciones.",
+  acepta: true,
+};
+
+describe("validarContacto (spec 001 · R5.2)", () => {
+  it("acepta un formulario completo", () => {
+    expect(validarContacto(OK)).toEqual({});
+  });
+  it("rechaza correo inválido, sin servicios, mensaje corto y sin autorización", () => {
+    const e = validarContacto({
+      ...OK,
+      correo: "ana@",
+      servicios: [],
+      mensaje: "hola",
+      acepta: false,
+    });
+    expect(Object.keys(e).sort()).toEqual(["acepta", "correo", "mensaje", "servicios"]);
+  });
+  it("el teléfono es opcional pero, si se escribe, debe tener al menos 7 dígitos", () => {
+    expect(validarContacto({ ...OK, telefono: "300" }).telefono).toBeDefined();
+    expect(validarContacto({ ...OK, telefono: "+57 300 123 4567" }).telefono).toBeUndefined();
+  });
+});
+
+describe("resumenContacto", () => {
+  it("omite los campos opcionales vacíos y nombra los servicios", () => {
+    const r = resumenContacto(OK, { ia: "Automatización con IA" });
+    expect(r).toContain("Servicios: Automatización con IA");
+    expect(r).not.toContain("Teléfono");
+  });
+});

@@ -1,0 +1,47 @@
+<!-- ALEVITECH · Preloader para conexiones lentas
+     1) Pega el <style> y el <div id="alv-loader"> justo después de <body>.
+     2) Pega el <script> al final del <head> (antes de cargar el resto).
+     Solo aparece si la página tarda más de 350 ms (o de inmediato en 2G / ahorro de datos). -->
+<style>
+#alv-loader{position:fixed;inset:0;z-index:9999;background:#060A13;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;font-family:Inter,system-ui,sans-serif;transition:opacity .35s}
+#alv-loader.on{display:flex}#alv-loader.out{opacity:0}
+#alv-loader .t{font:600 18px 'Space Grotesk',sans-serif;letter-spacing:.24em;color:#E6EDF7}
+#alv-loader .p{width:180px;height:4px;border-radius:4px;background:#131C30;overflow:hidden}
+#alv-loader .p i{display:block;width:40%;height:100%;border-radius:4px;background:#22D3EE;animation:ldr-prog 1.3s ease-in-out infinite}
+#alv-loader .m{font-size:13px;color:#8391A7;text-align:center;max-width:260px;line-height:1.5}
+#alv-loader .d{animation:ldr-dot 1.2s infinite}#alv-loader .d:nth-child(2){animation-delay:.2s}#alv-loader .d:nth-child(3){animation-delay:.4s}
+@keyframes ldr-prog{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}@keyframes ldr-dot{0%,100%{opacity:.2}50%{opacity:1}}
+</style>
+<div id="alv-loader" role="status" aria-live="polite" aria-label="Cargando">
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Cargando"><style>
+.ldr-orbit{transform-origin:80px 80px;animation:ldr-spin 2.4s linear infinite}
+.ldr-leg{stroke-dasharray:320;animation:ldr-draw 1.6s ease-in-out infinite alternate}
+.ldr-bar{transform-box:fill-box;transform-origin:left center;animation:ldr-bar 1.6s ease-in-out infinite alternate}
+@keyframes ldr-spin{to{transform:rotate(360deg)}}
+@keyframes ldr-draw{0%{stroke-dashoffset:320;fill-opacity:0}55%{stroke-dashoffset:0;fill-opacity:0}85%,100%{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes ldr-bar{0%,40%{transform:scaleX(0);opacity:0}75%,100%{transform:scaleX(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-iteration-count:1!important}}
+</style>
+<defs><linearGradient id="ldL" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#0891B2"/><stop offset="1" stop-color="#67E8F9"/></linearGradient>
+<linearGradient id="ldR" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+<linearGradient id="ldB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FDBA74"/></linearGradient></defs>
+<circle cx="80" cy="80" r="74" fill="none" stroke="#1E2A44" stroke-width="2"/>
+<g class="ldr-orbit"><circle cx="80" cy="80" r="74" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/><circle cx="154" cy="80" r="4.5" fill="#FDBA74"/></g>
+<g transform="translate(16 18)">
+<polygon class="ldr-leg" points="74,14 118,112 98,112 66,32" fill="url(#ldR)" stroke="#22D3EE" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="ldr-leg" points="10,112 54,14 74,14 32,112" fill="url(#ldL)" stroke="#67E8F9" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="ldr-bar" points="18,92 112,56 104,70 26,100" fill="url(#ldB)"/>
+</g></svg>
+<span class="t">CARGANDO<span class="d">.</span><span class="d">.</span><span class="d">.</span></span>
+<span class="p"><i></i></span>
+<span class="m">Tu conexión parece lenta. Estamos preparando todo para ti.</span>
+</div>
+<script>
+(function(){
+  var c=navigator.connection||{}, slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||''), done=false;
+  function el(){return document.getElementById('alv-loader');}
+  var t=setTimeout(function(){ if(!done&&el()) el().classList.add('on'); }, slow?0:350);
+  function hide(){ done=true; clearTimeout(t); var l=el(); if(!l) return; l.classList.add('out'); setTimeout(function(){l.classList.remove('on','out');},400); }
+  window.addEventListener('load', hide); setTimeout(hide, 15000);
+})();
+</script>
