@@ -40,9 +40,9 @@ describe("parseArticulo (R3.1, R3.2)", () => {
   });
 
   it("falla nombrando el archivo y el campo cuando falta uno obligatorio", () => {
-    expect(() => parseArticulo("roto", RAW.replace("titulo: Agentes de IA para pymes\n", ""))).toThrow(
-      /content\/blog\/roto\.md.*titulo/,
-    );
+    expect(() =>
+      parseArticulo("roto", RAW.replace("titulo: Agentes de IA para pymes\n", "")),
+    ).toThrow(/content\/blog\/roto\.md.*titulo/);
   });
 
   it("falla con una fecha inválida", () => {
@@ -51,7 +51,9 @@ describe("parseArticulo (R3.1, R3.2)", () => {
   });
 
   it("falla con un estado o acento desconocido", () => {
-    expect(() => parseArticulo("e", RAW.replace("estado: publicado", "estado: listo"))).toThrow(/estado/);
+    expect(() => parseArticulo("e", RAW.replace("estado: publicado", "estado: listo"))).toThrow(
+      /estado/,
+    );
     expect(() => parseArticulo("a", RAW.replace("acento: cian", "acento: rojo"))).toThrow(/acento/);
   });
 
@@ -73,10 +75,20 @@ describe("tiempoLectura (R3.3)", () => {
 
 describe("relacionados (R2.2)", () => {
   const base = parseArticulo("a", RAW);
-  const mk = (slug: string, categoria: string, fecha: string): Articulo => ({ ...base, slug, categoria, fecha });
+  const mk = (slug: string, categoria: string, fecha: string): Articulo => ({
+    ...base,
+    slug,
+    categoria,
+    fecha,
+  });
   it("excluye el actual, prioriza la misma categoría y devuelve como máximo n", () => {
     const actual = mk("a", "IA", "2026-11-01");
-    const todos = [actual, mk("b", "Datos", "2026-11-20"), mk("c", "IA", "2026-10-01"), mk("d", "Motion", "2026-11-25")];
+    const todos = [
+      actual,
+      mk("b", "Datos", "2026-11-20"),
+      mk("c", "IA", "2026-10-01"),
+      mk("d", "Motion", "2026-11-25"),
+    ];
     expect(relacionados(actual, todos, 2).map((x) => x.slug)).toEqual(["c", "d"]);
   });
 });
@@ -113,7 +125,8 @@ describe("contenido real de content/blog (R1.1, R2.3, R3.1)", () => {
 
   it("los slugs son únicos y las portadas existen en /public", () => {
     expect(new Set(todos.map((a) => a.slug)).size).toBe(todos.length);
-    for (const a of todos) expect(existsSync(join(process.cwd(), "public", a.portada)), a.portada).toBe(true);
+    for (const a of todos)
+      expect(existsSync(join(process.cwd(), "public", a.portada)), a.portada).toBe(true);
   });
 
   it("obtenerArticulo devuelve undefined para slugs inexistentes o borradores", () => {
