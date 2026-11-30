@@ -10,7 +10,8 @@ export function buildPageMetadata({ title, description, path }: PageMeta): Metad
   const fullTitle =
     path === "/" ? `${BUSINESS.name} — ${BUSINESS.tagline}` : `${title} | ${BUSINESS.name}`;
   return {
-    title: fullTitle,
+    // absoluto: la plantilla "%s | ALEVITECH" del layout no debe repetir el sufijo
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: url || "/" },
     openGraph: {
