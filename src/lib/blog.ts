@@ -97,10 +97,10 @@ export function parseArticulo(slug: string, raw: string): Articulo {
 }
 
 /** Artículos ordenados del más reciente al más antiguo. Por defecto solo los publicados. */
-export function cargarArticulos({ incluirBorradores = false } = {}): Articulo[] {
-  return readdirSync(BLOG_DIR)
+export function cargarArticulos({ incluirBorradores = false, dir = BLOG_DIR } = {}): Articulo[] {
+  return readdirSync(dir)
     .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
-    .map((f) => parseArticulo(f.replace(/\.md$/, ""), readFileSync(join(BLOG_DIR, f), "utf8")))
+    .map((f) => parseArticulo(f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")))
     .filter((a) => incluirBorradores || a.estado === "publicado")
     .sort((a, b) =>
       a.fecha === b.fecha ? a.titulo.localeCompare(b.titulo) : b.fecha.localeCompare(a.fecha),
@@ -108,8 +108,8 @@ export function cargarArticulos({ incluirBorradores = false } = {}): Articulo[] 
 }
 
 /** Artículo publicado por slug; undefined si no existe o es borrador (→ 404, R2.3). */
-export function obtenerArticulo(slug: string): Articulo | undefined {
-  return cargarArticulos().find((a) => a.slug === slug);
+export function obtenerArticulo(slug: string, { dir = BLOG_DIR } = {}): Articulo | undefined {
+  return cargarArticulos({ dir }).find((a) => a.slug === slug);
 }
 
 /** Hasta n artículos relacionados: primero la misma categoría, luego los más recientes (R2.2). */
@@ -132,6 +132,21 @@ function slugTitulo(texto: string): string {
     .replace(/^-|-$/g, "");
 }
 
+function escaparAtributo(v: string): string {
+  return v
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/** Solo http(s), mailto, rutas internas y anclas: cualquier otro esquema (javascript:, data:) se descarta. */
+function hrefSeguro(href: string): string | null {
+  const h = href.trim();
+  if (/^(https?:|mailto:)/i.test(h) || h.startsWith("/") || h.startsWith("#")) return h;
+  return null;
+}
+
 const marked = new Marked({
   gfm: true,
   renderer: {
@@ -141,15 +156,27 @@ const marked = new Marked({
     },
     link({ href, title, tokens }: Tokens.Link) {
       const html = this.parser.parseInline(tokens);
-      const externo = /^https?:\/\//.test(href);
-      const t = title ? ` title="${title}"` : "";
+      const seguro = hrefSeguro(href);
+      if (!seguro) return html;
+      const externo = /^https?:\/\//i.test(seguro);
+      const t = title ? ` title="${escaparAtributo(title)}"` : "";
       const ext = externo ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return `<a href="${href}"${t}${ext}>${html}</a>`;
+      return `<a href="${escaparAtributo(seguro)}"${t}${ext}>${html}</a>`;
+    },
+    // HTML crudo dentro del Markdown se muestra como texto, nunca se inyecta.
+    html({ text }: Tokens.HTML | Tokens.Tag) {
+      return escaparAtributo(text);
+    },
+    image({ href, title, text }: Tokens.Image) {
+      const seguro = hrefSeguro(href);
+      if (!seguro) return escaparAtributo(text);
+      const t = title ? ` title="${escaparAtributo(title)}"` : "";
+      return `<img src="${escaparAtributo(seguro)}" alt="${escaparAtributo(text)}"${t} loading="lazy" decoding="async">`;
     },
   },
 });
 
-/** Markdown → HTML. El contenido es del repositorio (confiable), no de usuarios. */
+/** Markdown → HTML. El contenido viene del repositorio; aun así se escapan atributos y HTML crudo. */
 export function markdownAHtml(md: string): string {
   return marked.parse(md, { async: false });
 }

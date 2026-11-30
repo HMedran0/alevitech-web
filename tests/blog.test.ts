@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -46,7 +47,9 @@ describe("parseArticulo (R3.1, R3.2)", () => {
   });
 
   it("falla con una fecha inválida", () => {
-    expect(() => parseArticulo("fecha", RAW.replace("2026-11-30", "30/11/2026"))).toThrow(/fecha/);
+    expect(() => parseArticulo("fecha", RAW.replace("2026-11-30", "30/11/2026"))).toThrow(
+      /content\/blog\/fecha\.md.*fecha/,
+    );
     expect(() => parseArticulo("fecha", RAW.replace("2026-11-30", "2026-02-30"))).toThrow(/fecha/);
   });
 
@@ -110,6 +113,38 @@ describe("markdownAHtml", () => {
   });
 });
 
+describe("seguridad del Markdown", () => {
+  it("bloquea esquemas peligrosos en enlaces", () => {
+    const html = markdownAHtml("[clic](javascript:alert(1))");
+    expect(html).not.toContain("javascript:");
+  });
+  it("escapa comillas en href y title", () => {
+    const html = markdownAHtml('[x](/ruta "un \\"título\\"")');
+    expect(html).not.toMatch(/title="un "/);
+  });
+  it("no deja pasar HTML crudo", () => {
+    expect(markdownAHtml("<script>alert(1)</script>\n\nTexto")).not.toContain("<script>");
+    expect(markdownAHtml("Hola <img src=x onerror=alert(1)>")).not.toContain("<img");
+  });
+});
+
+describe("borradores (R2.3)", () => {
+  it("cargarArticulos excluye borradores salvo que se pidan y obtenerArticulo no los devuelve", () => {
+    const dir = mkdtempSync(join(tmpdir(), "blog-"));
+    writeFileSync(join(dir, "publicado.md"), RAW);
+    writeFileSync(join(dir, "borrador.md"), RAW.replace("estado: publicado", "estado: borrador"));
+    writeFileSync(join(dir, "_plantilla.md"), RAW);
+    expect(cargarArticulos({ dir }).map((a) => a.slug)).toEqual(["publicado"]);
+    expect(
+      cargarArticulos({ dir, incluirBorradores: true })
+        .map((a) => a.slug)
+        .sort(),
+    ).toEqual(["borrador", "publicado"]);
+    expect(obtenerArticulo("borrador", { dir })).toBeUndefined();
+    expect(obtenerArticulo("publicado", { dir })?.slug).toBe("publicado");
+  });
+});
+
 describe("contenido real de content/blog (R1.1, R2.3, R3.1)", () => {
   const todos = cargarArticulos({ incluirBorradores: true });
   const publicados = cargarArticulos();
@@ -129,10 +164,8 @@ describe("contenido real de content/blog (R1.1, R2.3, R3.1)", () => {
       expect(existsSync(join(process.cwd(), "public", a.portada)), a.portada).toBe(true);
   });
 
-  it("obtenerArticulo devuelve undefined para slugs inexistentes o borradores", () => {
+  it("obtenerArticulo devuelve undefined para slugs inexistentes", () => {
     expect(obtenerArticulo("no-existe")).toBeUndefined();
-    const borrador = todos.find((a) => a.estado === "borrador");
-    if (borrador) expect(obtenerArticulo(borrador.slug)).toBeUndefined();
     expect(obtenerArticulo(publicados[0].slug)?.slug).toBe(publicados[0].slug);
   });
 });
