@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
+import { TipoProyecto } from "./TipoProyecto";
 import { Icon } from "@/components/ui/Icon";
 import { filtrarProyectos, filtros, proyectos, type Categoria } from "@/content/portafolio";
 import { t } from "@/content/ui";
@@ -61,6 +62,7 @@ export function PortfolioGrid({ lang = "es" }: { lang?: Lang }) {
                 >
                   {p.etiqueta}
                 </span>
+                <TipoProyecto tipo={p.tipo} lang={lang} />
                 <h2 className="font-display text-[23px] leading-tight font-semibold">{p.titulo}</h2>
                 <p className="text-apagado text-[15px] leading-relaxed">{p.descripcion}</p>
                 <ul className="flex flex-wrap gap-2 pt-1" aria-label={P.tecnologias}>

@@ -8,8 +8,10 @@ export type Proyecto = {
   categoria: Categoria;
   etiqueta: string;
   titulo: string;
-  /** "[Cliente]" es un marcador: reemplazar por el cliente real con su autorización (H-011). */
+  /** Sin nombre del cliente: solo sector y país, salvo autorización expresa (H-011). */
   descripcion: string;
+  /** cliente = entregado a un cliente real · demo = demo en vivo · conceptual = propuesta de referencia. */
+  tipo: "cliente" | "demo" | "conceptual";
   tags: readonly string[];
   imagen: { src: string; alt: string };
   destacado?: boolean;
@@ -27,7 +29,8 @@ export const PROYECTOS: readonly Proyecto[] = [
     etiqueta: "Software a la medida · IA",
     titulo: "Plataforma de gestión empresarial",
     descripcion:
-      "[Cliente] — cotizaciones, inventario, clientes y reportes en un solo sistema con asistente de IA.",
+      "Empresa de manufactura (Colombia) — Sistema centralizado de cotizaciones, inventario, CRM y reportes automatizados con asistente de IA.",
+    tipo: "cliente",
     tags: ["React", "Node.js", "PostgreSQL"],
     imagen: {
       src: "/images/portafolio/plataforma-gestion.png",
@@ -42,6 +45,7 @@ export const PROYECTOS: readonly Proyecto[] = [
     titulo: "Catálogo con pedidos por WhatsApp",
     descripcion:
       "Demo de un negocio de comida rápida: el cliente elige productos, ajusta cantidades, escribe su dirección y envía el pedido armado por WhatsApp. Sin registro.",
+    tipo: "demo",
     tags: ["Astro", "WebP", "WhatsApp"],
     imagen: {
       src: "/images/portafolio/demo-catalogo.png",
@@ -56,7 +60,8 @@ export const PROYECTOS: readonly Proyecto[] = [
     etiqueta: "Software a la medida · App móvil",
     titulo: "App móvil de operaciones en campo",
     descripcion:
-      "[Cliente] — registro de trabajos y fotos sin conexión, sincroniza al volver la señal.",
+      "Para empresas de servicios técnicos — registro de trabajos y fotos sin conexión que se sincroniza al volver la señal.",
+    tipo: "conceptual",
     tags: ["Flutter", "Offline-first"],
     imagen: { src: "/images/portafolio/app-movil.png", alt: "Dos pantallas de una app móvil" },
   },
@@ -66,7 +71,8 @@ export const PROYECTOS: readonly Proyecto[] = [
     etiqueta: "IA y automatización",
     titulo: "Asistente inteligente de atención",
     descripcion:
-      "[Cliente] — clasifica solicitudes, responde preguntas frecuentes y escala casos al equipo.",
+      "Para equipos de atención al cliente — clasifica solicitudes, responde preguntas frecuentes y escala los casos al equipo.",
+    tipo: "conceptual",
     tags: ["LLM", "WhatsApp", "n8n"],
     imagen: {
       src: "/images/portafolio/automatizacion-ia.png",
@@ -78,7 +84,9 @@ export const PROYECTOS: readonly Proyecto[] = [
     categoria: "medida",
     etiqueta: "Software a la medida · Integraciones",
     titulo: "API de integración y pagos",
-    descripcion: "[Cliente] — API central que conecta tienda, facturación y pasarela de pagos.",
+    descripcion:
+      "Para tiendas en línea — API central que conecta la tienda, la facturación y la pasarela de pagos.",
+    tipo: "conceptual",
     tags: ["Python", "REST", "Docker"],
     imagen: {
       src: "/images/portafolio/api-backend.png",
@@ -90,7 +98,9 @@ export const PROYECTOS: readonly Proyecto[] = [
     categoria: "motion",
     etiqueta: "Motion graphics 3D",
     titulo: "Animación 3D de lanzamiento",
-    descripcion: "[Cliente] — pieza 3D de producto en 4K con versiones para redes sociales.",
+    descripcion:
+      "Para marcas de consumo masivo — pieza de producto en 4K con render fotorrealista y versiones verticales para campañas en redes sociales.",
+    tipo: "conceptual",
     tags: ["Blender", "Remotion"],
     imagen: {
       src: "/images/portafolio/motion-3d.png",
@@ -104,7 +114,8 @@ export const PROYECTOS: readonly Proyecto[] = [
     etiqueta: "Posicionamiento local (SEO) · Sitio web",
     titulo: "Sitio web corporativo",
     descripcion:
-      "[Cliente] — sitio rápido, optimizado para buscadores y con formulario de cotización.",
+      "Para pymes de servicios — sitio rápido, optimizado para buscadores y con formulario de cotización.",
+    tipo: "conceptual",
     tags: ["Next.js", "SEO"],
     imagen: { src: "/images/portafolio/sitio-web.png", alt: "Maqueta de un sitio web corporativo" },
   },
@@ -118,7 +129,7 @@ const EN: Record<
     etiqueta: "Custom software · AI",
     titulo: "Business management platform",
     descripcion:
-      "[Client] — quotes, inventory, customers and reports in one system with an AI assistant.",
+      "Manufacturing company (Colombia) — Centralized system for quotes, inventory, CRM and automated reports with an AI assistant.",
     alt: "Business management dashboard",
   },
   "demo-catalogo": {
@@ -132,32 +143,35 @@ const EN: Record<
   "app-movil": {
     etiqueta: "Custom software · Mobile app",
     titulo: "Field operations mobile app",
-    descripcion: "[Client] — logs jobs and photos offline and syncs when the signal returns.",
+    descripcion:
+      "For field service companies — logs jobs and photos offline and syncs when the signal returns.",
     alt: "Two screens of a mobile app",
   },
   "automatizacion-ia": {
     etiqueta: "AI and automation",
     titulo: "Smart customer service assistant",
     descripcion:
-      "[Client] — sorts requests, answers frequent questions and escalates cases to the team.",
+      "For customer service teams — sorts requests, answers frequent questions and escalates cases to the team.",
     alt: "Diagram of an AI-automated workflow",
   },
   "api-backend": {
     etiqueta: "Custom software · Integrations",
     titulo: "Integration and payments API",
-    descripcion: "[Client] — central API connecting the store, invoicing and the payment gateway.",
+    descripcion:
+      "For online stores — a central API connecting the store, invoicing and the payment gateway.",
     alt: "Code editor and API endpoints",
   },
   "motion-3d": {
     etiqueta: "3D motion graphics",
     titulo: "3D launch animation",
-    descripcion: "[Client] — 4K 3D product piece with social media versions.",
+    descripcion:
+      "For consumer brands — a 4K photorealistic product piece with vertical versions for social media campaigns.",
     alt: "3D scene with a cube and an animation timeline",
   },
   "sitio-web": {
     etiqueta: "Local search (SEO) · Website",
     titulo: "Corporate website",
-    descripcion: "[Client] — fast, search-optimized site with a quote request form.",
+    descripcion: "For service SMBs — a fast, search-optimized site with a quote request form.",
     alt: "Mockup of a corporate website",
   },
 };

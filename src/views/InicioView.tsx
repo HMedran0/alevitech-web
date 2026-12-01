@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TipoProyecto } from "@/components/portafolio/TipoProyecto";
 import Link from "next/link";
 import { CtaBanda } from "@/components/secciones/CtaBanda";
 import { ButtonLink } from "@/components/ui/Button";
@@ -101,27 +102,58 @@ export function InicioView({ lang }: { lang: Lang }) {
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
           {destacados.map((p) => (
             <li key={p.slug}>
-              <Link href={ruta("portafolio", lang)} className="block h-full">
-                <Card interactiva className="h-full overflow-hidden">
-                  <Image
-                    src={p.imagen.src}
-                    alt={p.imagen.alt}
-                    width={1500}
-                    height={1000}
-                    sizes="(min-width: 1240px) 390px, (min-width: 700px) 50vw, 100vw"
-                    className="aspect-3/2 w-full object-cover"
-                  />
-                  <div className="flex flex-col gap-2.5 p-6">
-                    <span
-                      className={`text-[13px] font-semibold tracking-[0.08em] uppercase ${p.categoria === "motion" || p.categoria === "tiendas" ? "text-chispa" : "text-cian"}`}
-                    >
-                      {p.etiqueta}
-                    </span>
-                    <h3 className="font-display text-[21px] font-semibold">{p.titulo}</h3>
-                    <p className="text-apagado text-[15px] leading-relaxed">{p.descripcion}</p>
-                  </div>
-                </Card>
-              </Link>
+              {p.enlace ? (
+                <a
+                  href={p.enlace.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block h-full"
+                >
+                  <Card interactiva className="h-full overflow-hidden">
+                    <Image
+                      src={p.imagen.src}
+                      alt={p.imagen.alt}
+                      width={1500}
+                      height={1000}
+                      sizes="(min-width: 1240px) 390px, (min-width: 700px) 50vw, 100vw"
+                      className="aspect-3/2 w-full object-cover"
+                    />
+                    <div className="flex flex-col gap-2.5 p-6">
+                      <span
+                        className={`text-[13px] font-semibold tracking-[0.08em] uppercase ${p.categoria === "motion" || p.categoria === "tiendas" ? "text-chispa" : "text-cian"}`}
+                      >
+                        {p.etiqueta}
+                      </span>
+                      <TipoProyecto tipo={p.tipo} lang={lang} />
+                      <h3 className="font-display text-[21px] font-semibold">{p.titulo}</h3>
+                      <p className="text-apagado text-[15px] leading-relaxed">{p.descripcion}</p>
+                    </div>
+                  </Card>
+                </a>
+              ) : (
+                <Link href={ruta("portafolio", lang)} className="block h-full">
+                  <Card interactiva className="h-full overflow-hidden">
+                    <Image
+                      src={p.imagen.src}
+                      alt={p.imagen.alt}
+                      width={1500}
+                      height={1000}
+                      sizes="(min-width: 1240px) 390px, (min-width: 700px) 50vw, 100vw"
+                      className="aspect-3/2 w-full object-cover"
+                    />
+                    <div className="flex flex-col gap-2.5 p-6">
+                      <span
+                        className={`text-[13px] font-semibold tracking-[0.08em] uppercase ${p.categoria === "motion" || p.categoria === "tiendas" ? "text-chispa" : "text-cian"}`}
+                      >
+                        {p.etiqueta}
+                      </span>
+                      <TipoProyecto tipo={p.tipo} lang={lang} />
+                      <h3 className="font-display text-[21px] font-semibold">{p.titulo}</h3>
+                      <p className="text-apagado text-[15px] leading-relaxed">{p.descripcion}</p>
+                    </div>
+                  </Card>
+                </Link>
+              )}
             </li>
           ))}
         </ul>
