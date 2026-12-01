@@ -21,6 +21,8 @@ export type Proyecto = {
 
 /** URL pública de la demo de catálogo (spec 008). */
 export const DEMO_CATALOGO_URL = "https://demo-catalogo.alevitech.com";
+/** URL pública de la demo de gestión para pymes (spec 009 · 2.1). */
+export const DEMO_GESTION_URL = "https://demo-gestion.alevitech.com";
 
 export const PROYECTOS: readonly Proyecto[] = [
   {
@@ -53,6 +55,21 @@ export const PROYECTOS: readonly Proyecto[] = [
     },
     destacado: true,
     enlace: { href: DEMO_CATALOGO_URL, label: "Abrir la demo" },
+  },
+  {
+    slug: "demo-gestion",
+    categoria: "medida",
+    etiqueta: "Software a la medida · Demo en vivo",
+    titulo: "Panel de gestión para pymes",
+    descripcion:
+      "Demo de una metalúrgica: cotizaciones con IVA que descuentan inventario al aprobarse, alertas de stock, indicadores del mes y un asistente que responde preguntas sobre el negocio.",
+    tipo: "demo",
+    tags: ["Astro", "TypeScript", "Datos simulados"],
+    imagen: {
+      src: "/images/portafolio/demo-gestion.png",
+      alt: "Panel de gestión con indicadores y cotizaciones en un celular",
+    },
+    enlace: { href: DEMO_GESTION_URL, label: "Abrir la demo" },
   },
   {
     slug: "app-movil",
@@ -138,6 +155,14 @@ const EN: Record<
     descripcion:
       "Demo for a fast-food business: customers pick products, adjust quantities, enter their address and send the ready-made order on WhatsApp. No sign-up.",
     alt: "Fast-food catalog on a phone",
+    label: "Open the demo",
+  },
+  "demo-gestion": {
+    etiqueta: "Custom software · Live demo",
+    titulo: "Management dashboard for SMBs",
+    descripcion:
+      "Demo for a metalworking shop: quotes with VAT that deduct inventory when approved, stock alerts, monthly KPIs and an assistant that answers questions about the business.",
+    alt: "Management dashboard with KPIs and quotes on a phone",
     label: "Open the demo",
   },
   "app-movil": {

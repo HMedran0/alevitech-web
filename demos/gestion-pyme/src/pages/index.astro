@@ -1,0 +1,242 @@
+---
+import { EMPRESA } from "../data/semilla";
+import { SUGERENCIAS } from "../lib/gestion";
+
+const titulo = `${EMPRESA.nombre} · Panel de gestión — Demo de ALEVITECH`;
+const descripcion =
+  "Demo interactiva: cotizaciones con IVA, inventario con alertas, indicadores del mes y un asistente que responde preguntas sobre el negocio. Datos de ejemplo, sin registro.";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B1220" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+  </head>
+  <body>
+    <alevitech-demo-banner
+      demo="panel de gestión"
+      slug="gestion"
+      lang="es"
+      nota="Empresa ficticia y datos de ejemplo; tus cambios se guardan solo en este dispositivo."
+    ></alevitech-demo-banner>
+
+    <header class="top">
+      <span class="logo" aria-hidden="true">MA</span>
+      <div class="marca">
+        <strong>{EMPRESA.nombre}</strong>
+        <span>{EMPRESA.sector}</span>
+      </div>
+      <button type="button" class="btn-txt" id="reiniciar">Restablecer</button>
+    </header>
+
+    <main id="main">
+      <section id="resumen" class="panel" aria-labelledby="t-resumen">
+        <h1 id="t-resumen">Resumen del mes</h1>
+        <div class="kpis" id="kpis"></div>
+        <div class="tarjeta">
+          <h2>Ventas aprobadas · últimos 6 meses</h2>
+          <div id="grafica" class="grafica" role="img"></div>
+        </div>
+        <div class="tarjeta">
+          <h2>Requiere atención</h2>
+          <ul id="atencion" class="lista"></ul>
+        </div>
+      </section>
+
+      <section id="cotizaciones" class="panel" aria-labelledby="t-cot" hidden>
+        <div class="fila-titulo">
+          <h1 id="t-cot">Cotizaciones</h1>
+          <button type="button" class="btn" id="nueva">+ Nueva</button>
+        </div>
+        <div class="chips" role="group" aria-label="Filtrar cotizaciones" id="filtros">
+          <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-f="abiertas" aria-pressed="false">Abiertas</button>
+          <button type="button" data-f="aprobada" aria-pressed="false">Aprobadas</button>
+          <button type="button" data-f="vencida" aria-pressed="false">Vencidas</button>
+        </div>
+        <ul id="lista-cot" class="lista"></ul>
+      </section>
+
+      <section id="inventario" class="panel" aria-labelledby="t-inv" hidden>
+        <div class="fila-titulo">
+          <h1 id="t-inv">Inventario</h1>
+          <label class="switch"><input type="checkbox" id="solo-bajo" /> Solo bajo mínimo</label>
+        </div>
+        <ul id="lista-inv" class="lista"></ul>
+      </section>
+
+      <section id="asistente" class="panel" aria-labelledby="t-asis" hidden>
+        <h1 id="t-asis">Asistente</h1>
+        <p class="nota">
+          Pregúntale al negocio en lenguaje natural. En esta demo responde con reglas sobre los datos de ejemplo;
+          en un proyecto real se conecta a un modelo de IA y a tu base de datos.
+        </p>
+        <div id="chat" class="chat" aria-live="polite"></div>
+        <div class="chips" id="sugerencias">
+          {SUGERENCIAS.map((s) => <button type="button">{s}</button>)}
+        </div>
+        <form id="preguntar" class="preguntar">
+          <label class="sr" for="pregunta">Tu pregunta</label>
+          <input id="pregunta" name="pregunta" maxlength="200" placeholder="Escribe una pregunta…" autocomplete="off" required />
+          <button type="submit" class="btn">Preguntar</button>
+        </form>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#resumen" data-tab="resumen" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg>Resumen</a>
+      <a href="#cotizaciones" data-tab="cotizaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6m-6 4h6" /></svg>Cotizaciones</a>
+      <a href="#inventario" data-tab="inventario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" /></svg>Inventario</a>
+      <a href="#asistente" data-tab="asistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" /></svg>Asistente</a>
+    </nav>
+
+    <dialog id="dlg-nueva" aria-labelledby="t-nueva">
+      <form id="form-nueva" method="dialog" novalidate>
+        <div class="fila-titulo">
+          <h2 id="t-nueva">Nueva cotización</h2>
+          <button type="button" class="btn-txt" id="cerrar-nueva" aria-label="Cerrar">✕</button>
+        </div>
+        <label>Cliente
+          <select id="cliente" required><option value="">Elige un cliente</option></select>
+        </label>
+        <p class="error" id="err-cliente" role="alert"></p>
+        <fieldset>
+          <legend>Productos y servicios</legend>
+          <ul id="lineas" class="lineas"></ul>
+          <button type="button" class="btn-sec" id="agregar">+ Agregar producto</button>
+          <p class="error" id="err-items" role="alert"></p>
+        </fieldset>
+        <dl class="totales" id="totales-nueva"></dl>
+        <button type="submit" class="btn ancho" id="guardar">Guardar y marcar como enviada</button>
+      </form>
+    </dialog>
+
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --fondo: #f4f6fb; --tarjeta: #fff; --tinta: #0b1220; --gris: #5b6478; --borde: #e3e7ef;
+    --cian: #0891b2; --cian-c: #e0f7fb; --azul: #1d4ed8; --naranja: #ea580c; --naranja-c: #fff1e7;
+    --verde: #15803d; --verde-c: #e7f6ec; --rojo: #b91c1c; --rojo-c: #fdecec; --r: 16px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--tinta);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [hidden] { display: none !important; }
+  alevitech-demo-banner { min-height: 64px; }
+
+  .top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--tinta); color: #e6edf7; }
+  .logo { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #22d3ee, #1d4ed8); color: #fff; font-weight: 800; }
+  .marca { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+  .marca span { font-size: 13px; color: #94a3b8; }
+  .top .btn-txt { color: #94a3b8; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 24px; margin: 4px 0 14px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--r); padding: 16px; margin-top: 14px; }
+  .fila-titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fila-titulo h1, .fila-titulo h2 { margin: 4px 0 14px; }
+  .nota { color: var(--gris); font-size: 14px; margin: 0 0 12px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--r); padding: 14px; }
+  .kpi span { display: block; font-size: 13px; color: var(--gris); }
+  .kpi strong { display: block; font-size: clamp(17px, 5vw, 22px); white-space: nowrap; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi small { color: var(--gris); font-size: 12.5px; }
+  .kpi.alerta strong { color: var(--naranja); }
+  @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+
+  .grafica { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 8px; height: 180px; }
+  .barra { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; font-size: 12px; color: var(--gris); }
+  .barra i { display: block; width: 100%; max-width: 46px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #22d3ee, #1d4ed8); }
+  .barra.actual i { background: linear-gradient(180deg, #fdba74, #ea580c); }
+  .barra b { font-size: 11px; color: var(--tinta); font-weight: 600; }
+
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .item { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--r); padding: 14px; }
+  .tarjeta .item { border: 0; padding: 10px 0; border-radius: 0; border-top: 1px solid var(--borde); }
+  .tarjeta .item:first-child { border-top: 0; }
+  .item-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .item-top strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .meta { color: var(--gris); font-size: 13.5px; margin: 2px 0 0; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  details { margin-top: 8px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--cian); min-height: 32px; display: flex; align-items: center; }
+  details ul { margin: 6px 0 0; padding-left: 18px; color: var(--gris); }
+
+  .estado { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; }
+  .estado.enviada { background: var(--cian-c); color: var(--cian); }
+  .estado.aprobada { background: var(--verde-c); color: var(--verde); }
+  .estado.vencida { background: var(--rojo-c); color: var(--rojo); }
+  .estado.borrador { background: #eef0f5; color: var(--gris); }
+
+  .stock { height: 8px; border-radius: 999px; background: #eef0f5; overflow: hidden; margin-top: 10px; }
+  .stock i { display: block; height: 100%; background: var(--cian); }
+  .stock.bajo i { background: var(--naranja); }
+  .pasos { display: flex; align-items: center; gap: 8px; }
+  .pasos output { min-width: 3ch; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .btn, .btn-sec, .btn-ok, .chips button, .paso { min-height: 44px; border-radius: 999px; padding: 0 16px; font-weight: 600; cursor: pointer; }
+  .btn { background: var(--tinta); color: #fff; border: 0; }
+  .btn-sec, .chips button { background: var(--tarjeta); border: 1px solid var(--borde); color: var(--tinta); }
+  .btn-ok { background: var(--verde); color: #fff; border: 0; }
+  .paso { width: 44px; padding: 0; background: var(--tarjeta); border: 1px solid var(--borde); font-size: 20px; }
+  .btn-txt { background: none; border: 0; min-height: 44px; padding: 0 8px; cursor: pointer; text-decoration: underline; }
+  .ancho { width: 100%; margin-top: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .chips button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  .switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+  .switch input { width: 20px; height: 20px; }
+
+  .chat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; white-space: pre-line; font-size: 15px; }
+  .msg.yo { align-self: flex-end; background: var(--tinta); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--tarjeta); border: 1px solid var(--borde); border-bottom-left-radius: 4px; }
+  .preguntar { display: flex; gap: 8px; }
+  .preguntar input { flex: 1; min-height: 48px; border: 1px solid var(--borde); border-radius: 999px; padding: 0 16px; background: #fff; }
+
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid var(--borde); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+  .tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; font-size: 12px; color: var(--gris); text-decoration: none; }
+  .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs a[aria-current="page"] { color: var(--tinta); font-weight: 700; }
+  .tabs a[aria-current="page"] svg { stroke: var(--cian); }
+
+  dialog { width: min(100% - 16px, 560px); max-height: calc(100dvh - 16px); border: 0; border-radius: 20px; padding: 18px; }
+  dialog::backdrop { background: rgb(11 18 32 / .55); }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+  select, .lineas input { min-height: 48px; border: 1px solid var(--borde); border-radius: 12px; padding: 0 12px; background: #fff; width: 100%; }
+  fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+  legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  .lineas { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+  .lineas li { display: grid; grid-template-columns: 1fr 84px 44px; gap: 8px; }
+  .totales { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 14px 0 0; font-variant-numeric: tabular-nums; }
+  .totales dt { color: var(--gris); }
+  .totales dd { margin: 0; text-align: right; }
+  .totales .total { font-weight: 800; color: var(--tinta); font-size: 18px; }
+  .error { color: var(--rojo); font-size: 13.5px; margin: 4px 0 0; min-height: 0; }
+  .error:empty { display: none; }
+  .toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100% - 32px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+  .toast.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
