@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Diagnostico } from "@/components/secciones/Diagnostico";
 import { TipoProyecto } from "@/components/portafolio/TipoProyecto";
 import Link from "next/link";
 import { CtaBanda } from "@/components/secciones/CtaBanda";
@@ -59,6 +60,8 @@ export function InicioView({ lang }: { lang: Lang }) {
           />
         </div>
       </section>
+
+      <Diagnostico lang={lang} />
 
       <section className="contenedor seccion">
         <SectionHeader

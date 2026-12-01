@@ -35,6 +35,8 @@ type OpcionesWhatsApp = {
   tema?: string;
   /** Texto adicional en una línea aparte (p. ej. el resumen del formulario). */
   extra?: string;
+  /** Reemplaza la frase de apertura (p. ej. el mensaje del diagnóstico). */
+  frase?: string;
   lang?: "es" | "en";
 };
 
@@ -43,20 +45,21 @@ type OpcionesWhatsApp = {
  * (ref.) para medir de dónde llegan las conversaciones (spec 009 · 3.3).
  */
 export function buildWhatsAppLink(origen: string, opciones: OpcionesWhatsApp = {}): string {
-  const { tema, extra, lang = "es" } = opciones;
+  const { tema, extra, frase: propia, lang = "es" } = opciones;
   const code = origen
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, "");
   const frase =
-    lang === "en"
+    propia ??
+    (lang === "en"
       ? tema
         ? `Hi ALEVITECH, I'd like a quote for a project: ${tema}.`
         : "Hi ALEVITECH, I'd like a quote for a project."
       : tema
         ? `Hola ALEVITECH, me interesa cotizar un proyecto de ${tema}.`
-        : "Hola ALEVITECH, me interesa cotizar un proyecto.";
+        : "Hola ALEVITECH, me interesa cotizar un proyecto.");
   const text = `${frase} (ref. ${code})${extra ? `\n${extra}` : ""}`;
   return `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
 }
