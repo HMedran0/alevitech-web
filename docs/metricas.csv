@@ -11,3 +11,4 @@ fecha,spec,tarea,carril,estimado_h,real_h,retrabajos,defectos_post
 2026-12-01,006,T1-T3 SEO técnico e indexación,estándar,2,0.5,0,0
 2026-12-01,—,migración a Cloudflare (export estático, ADR-008),completo,2,1,0,0
 2026-12-01,—,fix revisión: script del preloader roto y rangos de presupuesto inventados,rápido,0.5,0.3,0,2
+2026-12-01,008,T6 despliegue en Cloudflare, dominios y QR,estándar,1,1,1,0
