@@ -6,7 +6,7 @@ Esta guía cubre los pasos que hace el Director una sola vez.
 
 ## 1. Activar la indexación en producción
 
-En el hosting, variable `NEXT_PUBLIC_INDEXABLE=true` **solo en Producción**. Las vistas previas quedan
+En Cloudflare (Workers → alevitech-web → Settings → Build → Variables), `NEXT_PUBLIC_INDEXABLE=true` para la rama `main`. Las vistas previas quedan
 con `noindex`. Comprobar: `https://alevitech.com/robots.txt` debe permitir el rastreo y enlazar el sitemap.
 
 ## 2. Google Search Console

@@ -7,6 +7,8 @@ import { LOCALE, RUTAS, rutaArticulo, type RutaId } from "@/lib/i18n";
 const abs = (p: string) => `${SITE_URL}${p === "/" ? "" : p}`;
 
 /** Sitemap con ambos idiomas y alternativas hreflang (spec 006). */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const prioridad: Record<RutaId, number> = {
     inicio: 1,

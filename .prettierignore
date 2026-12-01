@@ -4,3 +4,5 @@ assets
 package-lock.json
 docs/metricas.csv
 demos
+public/_img
+out
