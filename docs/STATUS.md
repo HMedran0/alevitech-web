@@ -2,8 +2,8 @@
 
 Actualizado: 2026-12-01 (tarde)
 
-- **Hito actual:** H2 — Optimización y demos (spec 009, rama `feat/009-optimizacion`); H1 (lanzamiento) cerrado
-- **En línea (2026-12-01):** https://alevitech.com (y www), demo en https://demo-catalogo.alevitech.com — Cloudflare Workers Builds publica en cada push a `main`
+- **Hito actual:** H2 — Optimización y demos: spec 009 y 010 (diagnóstico) en línea; siguiente Demo A (agenda), luego AI 3 y Demo B
+- **En línea (2026-12-01):** https://alevitech.com (y www), https://demo-catalogo.alevitech.com, https://demo-gestion.alevitech.com — Workers Builds publica en cada push a `main` (una compilación a la vez en el plan gratuito)
 - **Hecho en este hito:** 8 líneas de servicio, datos reales (correo, teléfono, Colombia), marca v2 (aprobada), inglés en `/en`, SEO técnico, cabeceras de seguridad y auditoría, demo de catálogo con pedido por WhatsApp, Email Routing `contacto@` → Gmail del Director y DMARC
 - **Bloqueos:** ninguno técnico. Pendientes del Director: rangos de presupuesto del formulario (`[Rango N]`), política de datos (H-019), verificación en Search Console (guía en `docs/seo/`), precio del servicio de catálogos (kit de ventas)
 - **Pendiente técnico:** activar DNSSEC; desactivar URLs `*.workers.dev` cuando se confirme el dominio; regenerar GIF del loader (H-030)

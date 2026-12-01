@@ -9,4 +9,4 @@ Rama: `feat/009-optimizacion`
 - [x] **T5** `demos/gestion-pyme` · Pruebas: 19 en `demos/gestion-pyme/tests/`
 - [x] **T6** Sección "Demos interactivas" y tarjeta de la demo de gestión en el portafolio
 - [x] **T7** Propuestas 3.1 y 3.2 (`docs/propuestas/2026-12-demos-e-ia.md`)
-- [ ] **T8** Cloudflare: Worker `alevitech-demo-gestion` + `demo-gestion.alevitech.com`; verificación en producción
+- [x] **T8** Cloudflare: Worker `alevitech-demo-gestion` + `demo-gestion.alevitech.com`; verificación en producción (flujo completo, CSP, sin errores)
