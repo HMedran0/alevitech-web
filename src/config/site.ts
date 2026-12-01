@@ -1,4 +1,5 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
+/** URL pública del sitio. En producción: https://alevitech.com (variable en Vercel). */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://alevitech.com").replace(
   /\/$/,
   "",
 );
@@ -8,7 +9,7 @@ export const IS_INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
 
 export type NavItem = { href: string; label: string };
 
-/** Menú principal: el orden aquí es el orden en la cabecera, el menú móvil y el pie. */
+/** Menú principal en español (el inglés sale de src/lib/i18n.ts + src/content/ui.ts). */
 export const NAV: readonly NavItem[] = [
   { href: "/", label: "Inicio" },
   { href: "/servicios", label: "Servicios" },

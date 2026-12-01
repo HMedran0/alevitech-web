@@ -3,41 +3,46 @@
 import { useState, type FormEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { BUSINESS, buildWhatsAppLink } from "@/config/business";
-import { SERVICIOS } from "@/content/servicios";
+import { servicios, type ServicioSlug } from "@/content/servicios";
+import { t } from "@/content/ui";
 import {
+  LIMITES,
   resumenContacto,
   validarContacto,
   type DatosContacto,
   type ErroresContacto,
 } from "@/lib/contacto";
+import type { Lang } from "@/lib/i18n";
 
-const VACIO: DatosContacto = {
-  nombre: "",
-  correo: "",
-  telefono: "",
-  empresa: "",
-  servicios: [],
-  presupuesto: "Aún no lo sé",
-  mensaje: "",
-  acepta: false,
-};
-const NOMBRES = Object.fromEntries(SERVICIOS.map((s) => [s.slug, s.nombre]));
 const CAMPO =
   "min-h-13 rounded-xl border border-borde bg-noche px-4 text-base text-texto placeholder:text-tenue aria-[invalid=true]:border-chispa";
 const ETIQUETA = "flex flex-col gap-2 text-sm font-medium text-texto-2";
 
 /**
  * Formulario de propuesta. Valida en el cliente y, mientras no exista backend de envío (H-012),
- * entrega el mensaje armado para enviarlo por WhatsApp o correo.
+ * entrega el mensaje armado para enviarlo por WhatsApp o correo. No envía datos a ningún servidor.
  */
-export function ContactForm() {
-  const [datos, setDatos] = useState<DatosContacto>(VACIO);
+export function ContactForm({ lang = "es" }: { lang?: Lang }) {
+  const F = t(lang).form;
+  const presupuestos = F.presupuestos.split("|");
+  const lista = servicios(lang);
+  const nombres = Object.fromEntries(lista.map((s) => [s.slug, s.nombre]));
+  const [datos, setDatos] = useState<DatosContacto>({
+    nombre: "",
+    correo: "",
+    telefono: "",
+    empresa: "",
+    servicios: [],
+    presupuesto: presupuestos[0],
+    mensaje: "",
+    acepta: false,
+  });
   const [errores, setErrores] = useState<ErroresContacto>({});
   const [listo, setListo] = useState(false);
 
   const set = <K extends keyof DatosContacto>(k: K, v: DatosContacto[K]) =>
     setDatos((d) => ({ ...d, [k]: v }));
-  const toggle = (slug: DatosContacto["servicios"][number]) =>
+  const toggle = (slug: ServicioSlug) =>
     set(
       "servicios",
       datos.servicios.includes(slug)
@@ -47,38 +52,40 @@ export function ContactForm() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const errs = validarContacto(datos);
+    const errs = validarContacto(datos, lang);
     setErrores(errs);
     if (Object.keys(errs).length === 0) setListo(true);
     else e.currentTarget.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
   }
 
   if (listo) {
-    const resumen = resumenContacto(datos, NOMBRES);
-    const mailto = `mailto:${BUSINESS.email.replace(/[[\]]/g, "")}?subject=${encodeURIComponent("Solicitud de propuesta")}&body=${encodeURIComponent(resumen)}`;
+    const resumen = resumenContacto(datos, nombres, lang);
+    const mailto = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(F.asunto)}&body=${encodeURIComponent(resumen)}`;
     return (
       <div role="status" className="flex flex-col items-start gap-4 py-6">
         <span className="bg-cian-oscuro text-cian flex size-16 items-center justify-center rounded-full">
           <Icon name="check" size={32} strokeWidth={2.2} />
         </span>
-        <h2 className="font-display text-[32px] font-bold">¡Tu mensaje está listo!</h2>
-        <p className="text-lead text-texto-3 max-w-[480px]">
-          Envíalo por el canal que prefieras y te respondemos en menos de un día hábil.
-        </p>
+        <h2 className="font-display text-[32px] font-bold">{F.listoTitulo}</h2>
+        <p className="text-lead text-texto-3 max-w-[480px]">{F.listoTexto}</p>
         <div className="flex flex-wrap gap-3">
           <a
-            href={buildWhatsAppLink("CONTACTO", `\n${resumen}`)}
+            href={buildWhatsAppLink(
+              lang === "en" ? "CONTACTFORM" : "FORMULARIO",
+              `\n${resumen}`,
+              lang,
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-cian text-tinta hover:bg-cian-claro inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 font-semibold"
           >
-            <Icon name="whatsapp" /> Enviar por WhatsApp
+            <Icon name="whatsapp" /> {F.porWhatsapp}
           </a>
           <a
             href={mailto}
             className="border-borde text-texto hover:border-cian inline-flex min-h-12 items-center gap-2.5 rounded-full border px-6 font-semibold"
           >
-            <Icon name="correo" /> Enviar por correo
+            <Icon name="correo" /> {F.porCorreo}
           </a>
         </div>
         <button
@@ -86,7 +93,7 @@ export function ContactForm() {
           onClick={() => setListo(false)}
           className="text-cian-claro min-h-11 text-sm underline underline-offset-4"
         >
-          Volver y editar
+          {F.editar}
         </button>
       </div>
     );
@@ -105,15 +112,16 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5.5">
-      <h2 className="font-display text-[26px] font-bold">Solicita tu propuesta</h2>
+      <h2 className="font-display text-[26px] font-bold">{F.titulo}</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4.5">
         <label className={ETIQUETA}>
-          Nombre completo
+          {F.nombre}
           <input
             className={CAMPO}
             type="text"
             autoComplete="name"
-            placeholder="Tu nombre"
+            maxLength={LIMITES.nombre}
+            placeholder={F.nombrePh}
             value={datos.nombre}
             onChange={(e) => set("nombre", e.target.value)}
             {...aria("nombre")}
@@ -121,13 +129,14 @@ export function ContactForm() {
           {err("nombre")}
         </label>
         <label className={ETIQUETA}>
-          Correo electrónico
+          {F.correo}
           <input
             className={CAMPO}
             type="email"
             autoComplete="email"
             inputMode="email"
-            placeholder="tu@empresa.com"
+            maxLength={LIMITES.correo}
+            placeholder={lang === "en" ? "you@company.com" : "tu@empresa.com"}
             value={datos.correo}
             onChange={(e) => set("correo", e.target.value)}
             {...aria("correo")}
@@ -135,12 +144,13 @@ export function ContactForm() {
           {err("correo")}
         </label>
         <label className={ETIQUETA}>
-          Teléfono / WhatsApp (opcional)
+          {F.telefono}
           <input
             className={CAMPO}
             type="tel"
             autoComplete="tel"
             inputMode="tel"
+            maxLength={LIMITES.telefono}
             placeholder="+57"
             value={datos.telefono}
             onChange={(e) => set("telefono", e.target.value)}
@@ -149,12 +159,13 @@ export function ContactForm() {
           {err("telefono")}
         </label>
         <label className={ETIQUETA}>
-          Empresa (opcional)
+          {F.empresa}
           <input
             className={CAMPO}
             type="text"
             autoComplete="organization"
-            placeholder="Nombre de tu empresa"
+            maxLength={LIMITES.empresa}
+            placeholder={F.empresaPh}
             value={datos.empresa}
             onChange={(e) => set("empresa", e.target.value)}
           />
@@ -164,11 +175,9 @@ export function ContactForm() {
         className="flex flex-col gap-2.5"
         aria-describedby={errores.servicios ? "err-servicios" : undefined}
       >
-        <legend className="text-texto-2 mb-2.5 text-sm font-medium">
-          ¿Qué servicio te interesa? (puedes elegir varios)
-        </legend>
+        <legend className="text-texto-2 mb-2.5 text-sm font-medium">{F.servicios}</legend>
         <div className="flex flex-wrap gap-2.5">
-          {SERVICIOS.map((s) => {
+          {lista.map((s) => {
             const on = datos.servicios.includes(s.slug);
             return (
               <button
@@ -187,24 +196,24 @@ export function ContactForm() {
         {err("servicios")}
       </fieldset>
       <label className={ETIQUETA}>
-        Presupuesto estimado
+        {F.presupuesto}
         <select
           className={CAMPO}
           value={datos.presupuesto}
           onChange={(e) => set("presupuesto", e.target.value)}
         >
-          <option>Aún no lo sé</option>
-          <option>[Rango 1]</option>
-          <option>[Rango 2]</option>
-          <option>[Rango 3]</option>
+          {presupuestos.map((p) => (
+            <option key={p}>{p}</option>
+          ))}
         </select>
       </label>
       <label className={ETIQUETA}>
-        Cuéntanos tu proyecto
+        {F.mensaje}
         <textarea
           className={`${CAMPO} resize-y py-3.5 leading-normal`}
           rows={5}
-          placeholder="¿Qué problema quieres resolver? ¿Para cuándo lo necesitas?"
+          maxLength={LIMITES.mensaje}
+          placeholder={F.mensajePh}
           value={datos.mensaje}
           onChange={(e) => set("mensaje", e.target.value)}
           {...aria("mensaje")}
@@ -220,7 +229,7 @@ export function ContactForm() {
           {...aria("acepta")}
         />
         <span>
-          Acepto la política de tratamiento de datos personales.
+          {F.acepta}
           {errores.acepta ? (
             <span id="err-acepta" className="text-chispa-clara block">
               {errores.acepta}
@@ -232,7 +241,7 @@ export function ContactForm() {
         type="submit"
         className="bg-cian text-tinta hover:bg-cian-claro inline-flex min-h-13.5 items-center gap-2.5 self-start rounded-full px-8 font-semibold"
       >
-        Enviar mensaje <Icon name="enviar" size={18} strokeWidth={2.2} />
+        {F.enviar} <Icon name="enviar" size={18} strokeWidth={2.2} />
       </button>
     </form>
   );

@@ -3,8 +3,10 @@ import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Preloader } from "@/components/marca/Preloader";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { BUSINESS } from "@/config/business";
 import { IS_INDEXABLE, SITE_URL } from "@/config/site";
+import { jsonLdSitio, serializarJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const inter = localFont({
@@ -26,6 +28,10 @@ export const metadata: Metadata = {
   description: BUSINESS.description,
   applicationName: BUSINESS.name,
   robots: IS_INDEXABLE ? undefined : { index: false, follow: false },
+  formatDetection: { telephone: false, email: false, address: false },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -41,12 +47,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="es-CO" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
         <Preloader />
-        <a
-          href="#contenido"
-          className="focus:bg-cian focus:text-tinta sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:px-5 focus:py-3"
-        >
-          Saltar al contenido
-        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializarJsonLd(jsonLdSitio()) }}
+        />
+        <SkipLink />
         <SiteHeader />
         <main id="contenido">{children}</main>
         <SiteFooter />
