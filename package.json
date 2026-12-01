@@ -8,7 +8,7 @@
     "dev": "next dev",
     "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/optimizar-imagenes.ts",
     "build": "next build",
-    "postbuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generar-headers.ts",
+    "postbuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generar-headers.ts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/renombrar-segmentos.ts",
     "start": "npx serve out -l 3000",
     "deploy": "npm run build && npx wrangler deploy",
     "lint": "eslint .",

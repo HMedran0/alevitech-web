@@ -1,11 +1,15 @@
 // Cloudflare Workers con activos estáticos: sirve el export de Next (out/). ADR-008.
+// El Worker (worker/assets.ts) solo corre para los prefetch de artículos con `$` en el nombre.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "alevitech-web",
+  "main": "worker/assets.ts",
   "compatibility_date": "2026-11-30",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
+    "run_worker_first": ["/innovacion/blog/*/__next*", "/en/innovation/blog/*/__next*"],
   },
 }

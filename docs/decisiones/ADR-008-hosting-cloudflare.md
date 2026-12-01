@@ -16,6 +16,12 @@ servicios de una empresa cuenta como comercial. El dominio y el correo ya están
 - Cabeceras: `out/_headers` generado desde `src/config/seguridad.ts`.
 - Demo: build de Astro en `dist/` con su `public/_headers`, mismo esquema.
 
+- Worker mínimo (`worker/assets.ts`) solo para los prefetch de artículos: Next nombra el segmento
+  dinámico `$d$slug` y el servidor de activos entra en un bucle de redirecciones con `$`; el build
+  renombra esos archivos (`_S_`) y el Worker reescribe la ruta. Corre solo en esas rutas
+  (`run_worker_first`), dentro del plan gratuito.
+- CSP permite la baliza de Cloudflare Web Analytics (sin cookies), que el borde inyecta.
+
 ## Alternativas consideradas
 
 - Vercel Pro (US$20/mes): sin cambios de código, pero con costo fijo.
