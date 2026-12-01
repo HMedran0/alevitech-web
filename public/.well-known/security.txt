@@ -1,0 +1,9 @@
+# Política de divulgación responsable de ALEVITECH (RFC 9116)
+Contact: mailto:contacto@alevitech.com
+Expires: 2027-11-30T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://alevitech.com/.well-known/security.txt
+Policy: https://alevitech.com/.well-known/security.txt
+# Si encuentras una vulnerabilidad, escríbenos con los pasos para reproducirla.
+# No accedas a datos de terceros ni afectes la disponibilidad del sitio.
+# Respondemos en un máximo de 5 días hábiles.
