@@ -25,12 +25,12 @@ export const PRODUCTOS_SEMILLA = [
 ] as const;
 
 export const CLIENTES_SEMILLA = [
-  { id: "c1", nombre: "Constructora Río Claro S.A.S.", ciudad: "Cartagena" },
-  { id: "c2", nombre: "Colegio San Martín", ciudad: "Turbaco" },
-  { id: "c3", nombre: "Bodegas El Puerto", ciudad: "Barranquilla" },
-  { id: "c4", nombre: "Laura Méndez", ciudad: "Cartagena" },
-  { id: "c5", nombre: "Ferretería La 30", ciudad: "Sincelejo" },
-  { id: "c6", nombre: "Hotel Brisas del Mar", ciudad: "Santa Marta" },
+  { id: "c1", nombre: "Constructora Ejemplo S.A.S.", ciudad: "Cartagena" },
+  { id: "c2", nombre: "Colegio Demo", ciudad: "Turbaco" },
+  { id: "c3", nombre: "Bodegas Muestra", ciudad: "Barranquilla" },
+  { id: "c4", nombre: "Cliente de ejemplo (persona)", ciudad: "Cartagena" },
+  { id: "c5", nombre: "Ferretería Prueba", ciudad: "Sincelejo" },
+  { id: "c6", nombre: "Hotel Ejemplo", ciudad: "Santa Marta" },
 ] as const;
 
 type CotSemilla = {

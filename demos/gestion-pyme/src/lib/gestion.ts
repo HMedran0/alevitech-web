@@ -30,6 +30,8 @@ export type Cotizacion = {
   vence: string;
   estado: Estado;
   items: Item[];
+  /** Fecha de aprobación: las ventas del mes se cuentan por esta fecha. */
+  aprobada?: string;
 };
 export type Datos = {
   productos: Producto[];
@@ -114,7 +116,11 @@ export function crearCotizacion(d: Datos, b: { cliente: string; items: Item[] },
   return { id, estado: { ...d, cotizaciones: [nueva, ...d.cotizaciones], consecutivo: d.consecutivo + 1 } };
 }
 
-export function aprobarCotizacion(d: Datos, id: string): { estado: Datos } | { error: string } {
+export function aprobarCotizacion(
+  d: Datos,
+  id: string,
+  hoy: Date = new Date(),
+): { estado: Datos } | { error: string } {
   const c = d.cotizaciones.find((x) => x.id === id);
   if (!c) return { error: "No existe esa cotización." };
   if (c.estado === "aprobada") return { error: "Ya estaba aprobada." };
@@ -128,7 +134,7 @@ export function aprobarCotizacion(d: Datos, id: string): { estado: Datos } | { e
     const usado = c.items.filter((i) => i.producto === p.id).reduce((s, i) => s + i.cantidad, 0);
     return usado ? { ...p, stock: p.stock - usado } : p;
   });
-  const cotizaciones = d.cotizaciones.map((x) => (x.id === id ? { ...x, estado: "aprobada" as const } : x));
+  const cotizaciones = d.cotizaciones.map((x) => (x.id === id ? { ...x, estado: "aprobada" as const, aprobada: fechaISO(hoy) } : x));
   return { estado: { ...d, productos, cotizaciones } };
 }
 
@@ -161,7 +167,7 @@ export function kpis(d: Datos, hoy: Date) {
   const mes = fechaISO(hoy).slice(0, 7);
   const aprobadas = d.cotizaciones.filter((c) => c.estado === "aprobada");
   const ventasMes = aprobadas
-    .filter((c) => c.fecha.startsWith(mes))
+    .filter((c) => (c.aprobada ?? c.fecha).startsWith(mes))
     .reduce((s, c) => s + totalesCotizacion(c, d).subtotal, 0);
   const abiertasLista = d.cotizaciones.filter((c) => c.estado === "enviada" || c.estado === "borrador");
   const decididas = d.cotizaciones.filter((c) => c.estado !== "borrador").length;
@@ -183,7 +189,7 @@ export function ventasPorMes(d: Datos, hoy: Date): { mes: string; valor: number 
     const clave = `${anio}-${String(idx + 1).padStart(2, "0")}`;
     const base = k < 5 ? (VENTAS_MESES_ANTERIORES[k] ?? 0) : 0;
     const calc = d.cotizaciones
-      .filter((c) => c.estado === "aprobada" && c.fecha.startsWith(clave))
+      .filter((c) => c.estado === "aprobada" && (c.aprobada ?? c.fecha).startsWith(clave))
       .reduce((s, c) => s + totalesCotizacion(c, d).subtotal, 0);
     return { mes: MESES[idx], valor: base + calc };
   });
@@ -264,13 +270,28 @@ export function responder(pregunta: string, d: Datos, hoy: Date): { texto: strin
     const cuenta = new Map<string, number>();
     for (const c of d.cotizaciones)
       for (const i of c.items) cuenta.set(i.producto, (cuenta.get(i.producto) ?? 0) + i.cantidad);
-    const [id, n] = [...cuenta.entries()]
-      .filter(([pid]) => !producto(d, pid)?.servicio)
+    const top = [...cuenta.entries()]
+      .filter(([pid]) => producto(d, pid) && !producto(d, pid)!.servicio)
       .sort((a, b) => b[1] - a[1])[0];
+    if (!top) return { texto: "Aún no hay productos cotizados." };
+    const [id, n] = top;
     const p = producto(d, id)!;
     return { texto: `El producto más cotizado es ${p.nombre}: ${n} ${p.unidad} en ${d.cotizaciones.length} cotizaciones.` };
   }
   return {
     texto: `Puedo responder preguntas sobre inventario, ventas, cotizaciones y clientes. Prueba con:\n${SUGERENCIAS.map((s) => `• ${s}`).join("\n")}`,
   };
+}
+
+/** Valida la forma mínima de los datos guardados en el navegador; si no cuadra, se usa la semilla. */
+export function esDatosValidos(x: unknown): x is Datos {
+  const d = x as Datos;
+  return (
+    !!d &&
+    Array.isArray(d.productos) &&
+    Array.isArray(d.clientes) &&
+    Array.isArray(d.cotizaciones) &&
+    typeof d.consecutivo === "number" &&
+    d.cotizaciones.every((c) => typeof c.id === "string" && Array.isArray(c.items))
+  );
 }

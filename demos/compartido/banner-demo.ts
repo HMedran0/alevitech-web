@@ -46,7 +46,7 @@ export class AlevitechDemoBanner extends HTMLElement {
     const caja = document.createElement("div");
     caja.className = "b";
     caja.setAttribute("role", "region");
-    caja.setAttribute("aria-label", "ALEVITECH");
+    caja.setAttribute("aria-label", lang === "en" ? "Demo notice" : "Aviso de demo");
 
     const p = document.createElement("p");
     p.textContent = t.aviso;

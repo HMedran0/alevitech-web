@@ -6,6 +6,7 @@ import {
   bajoMinimo,
   crearCotizacion,
   crearEstadoInicial,
+  esDatosValidos,
   formatoCOP,
   kpis,
   mensajeCotizacion,
@@ -86,8 +87,26 @@ describe("cotizaciones", () => {
   it("arma el mensaje para compartir por WhatsApp", () => {
     const m = mensajeCotizacion(nuevo(), "COT-0145");
     expect(m).toContain("*Cotización COT-0145 — Metalúrgica Andina* (demo)");
-    expect(m).toContain("Cliente: Laura Méndez");
+    expect(m).toContain("Cliente: Cliente de ejemplo (persona)");
     expect(m).toMatch(/\*Total: \$ [\d.]+\*/);
+  });
+});
+
+describe("robustez", () => {
+  it("las ventas del mes cuentan por fecha de aprobación", () => {
+    const r = aprobarCotizacion(nuevo(), "COT-0148", HOY);
+    if ("error" in r) throw new Error(r.error);
+    expect(kpis(r.estado, HOY).ventasMes).toBeGreaterThan(1_038_000);
+  });
+
+  it("el asistente no falla sin productos cotizados", () => {
+    const e = { ...nuevo(), cotizaciones: [] };
+    expect(responder("¿qué producto se cotiza más?", e, HOY).texto).toBe("Aún no hay productos cotizados.");
+  });
+
+  it("descarta datos guardados con forma inválida", () => {
+    expect(esDatosValidos({ productos: [] })).toBe(false);
+    expect(esDatosValidos(nuevo())).toBe(true);
   });
 });
 
@@ -141,7 +160,7 @@ describe("asistente de consulta", () => {
   });
 
   it("responde el mejor cliente", () => {
-    expect(responder("¿quién es mi mejor cliente?", e, HOY).texto).toContain("Constructora Río Claro S.A.S.");
+    expect(responder("¿quién es mi mejor cliente?", e, HOY).texto).toContain("Constructora Ejemplo S.A.S.");
   });
 
   it("si no entiende, sugiere preguntas", () => {

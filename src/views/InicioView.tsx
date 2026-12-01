@@ -109,6 +109,7 @@ export function InicioView({ lang }: { lang: Lang }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block h-full"
+                  aria-label={`${p.titulo} — ${p.enlace.label} (${lang === "en" ? "opens in a new tab" : "abre en una pestaña nueva"})`}
                 >
                   <Card interactiva className="h-full overflow-hidden">
                     <Image

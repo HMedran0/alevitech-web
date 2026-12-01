@@ -8,7 +8,7 @@ const MAX = 60;
 function limpiar(valor: string | null): string | undefined {
   if (!valor) return undefined;
   const v = valor
-    .replace(/[^\p{L}\p{N} ()\-·.,/]/gu, "")
+    .replace(/[^\p{L}\p{N} \-·.,]/gu, "")
     .trim()
     .slice(0, MAX);
   return v || undefined;

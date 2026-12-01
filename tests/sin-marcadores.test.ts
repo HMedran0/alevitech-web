@@ -33,3 +33,12 @@ describe("producción sin marcadores ni lorem ipsum (spec 009)", () => {
     for (const p of proyectos("es")) expect(["cliente", "demo", "conceptual"]).toContain(p.tipo);
   });
 });
+
+describe("enlaces de demos (spec 009 · R2.2)", () => {
+  it("cada demo apunta a un subdominio https de alevitech.com", () => {
+    const demos = proyectos("es").filter((p) => p.tipo === "demo");
+    expect(demos.length).toBeGreaterThanOrEqual(2);
+    for (const d of demos)
+      expect(d.enlace?.href).toMatch(/^https:\/\/demo-[a-z0-9-]+\.alevitech\.com$/);
+  });
+});

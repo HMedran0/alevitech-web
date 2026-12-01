@@ -9,4 +9,4 @@ Actualizado: 2026-12-01 (tarde)
 - **Pendiente técnico:** activar DNSSEC; desactivar URLs `*.workers.dev` cuando se confirme el dominio; regenerar GIF del loader (H-030)
 - **Spec 009:** preloader no bloqueante, portafolio sin marcadores (caso real + demos + conceptuales), WhatsApp con contexto, banner en demos, demo de gestión y propuestas 3.1/3.2
 - **Próximo paso:** Director elige propuestas (docs/propuestas/2026-12-demos-e-ia.md); Director prueba la demo desde el celular con el QR y envía un correo de prueba a contacto@alevitech.com
-- **Salud:** 54 pruebas en verde (12 archivos) + 8 de la demo · lint, tipos y build en verde · sin errores de consola en las rutas principales con la CSP activa
+- **Salud:** 72 pruebas del sitio (14 archivos, incluye el banner compartido) + 22 de la demo de gestión + 8 de la de catálogo · lint, tipos, `astro check` y build en verde

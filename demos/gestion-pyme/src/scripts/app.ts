@@ -6,6 +6,7 @@ import {
   bajoMinimo,
   crearCotizacion,
   crearEstadoInicial,
+  esDatosValidos,
   formatoCOP,
   kpis,
   mensajeCotizacion,
@@ -38,7 +39,8 @@ function h<K extends keyof HTMLElementTagNameMap>(
 function cargar(): Datos {
   try {
     const guardado = localStorage.getItem(CLAVE);
-    if (guardado) return actualizarVencidas(JSON.parse(guardado) as Datos, hoy());
+    const d: unknown = guardado ? JSON.parse(guardado) : null;
+    if (esDatosValidos(d)) return actualizarVencidas(d, hoy());
   } catch {
     /* datos dañados o almacenamiento bloqueado: se usa la semilla */
   }
@@ -77,9 +79,9 @@ function renderResumen() {
   const kpi = (etq: string, valor: string, nota: string, alerta = false) =>
     h("div", { class: `kpi${alerta ? " alerta" : ""}` }, h("span", {}, etq), h("strong", {}, valor), h("small", {}, nota));
   $("kpis").replaceChildren(
-    kpi("Ventas del mes", formatoCOP(k.ventasMes), "aprobadas, sin IVA"),
+    kpi("Ventas del mes", formatoCOP(k.ventasMes), "aprobadas este mes, sin IVA"),
     kpi("Cotizaciones abiertas", String(k.abiertas), formatoCOP(k.valorAbiertas)),
-    kpi("Tasa de cierre", `${k.tasaCierre} %`, "aprobadas / enviadas"),
+    kpi("Tasa de cierre", `${k.tasaCierre} %`, "de las cotizaciones emitidas"),
     kpi("Alertas de inventario", String(k.alertas), "bajo el mínimo", k.alertas > 0),
   );
 
@@ -140,7 +142,7 @@ function renderCotizaciones() {
           if (c.estado === "enviada" || c.estado === "borrador") {
             const ok = h("button", { type: "button", class: "btn-ok" }, "Aprobar");
             ok.addEventListener("click", () => {
-              const r = aprobarCotizacion(datos, c.id);
+              const r = aprobarCotizacion(datos, c.id, hoy());
               if ("error" in r) return avisar(r.error);
               datos = r.estado;
               guardar();
