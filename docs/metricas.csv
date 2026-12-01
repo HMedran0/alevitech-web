@@ -12,3 +12,8 @@ fecha,spec,tarea,carril,estimado_h,real_h,retrabajos,defectos_post
 2026-12-01,—,migración a Cloudflare (export estático, ADR-008),completo,2,1,0,0
 2026-12-01,—,fix revisión: script del preloader roto y rangos de presupuesto inventados,rápido,0.5,0.3,0,2
 2026-12-01,008,T6 despliegue en Cloudflare, dominios y QR,estándar,1,1,1,0
+2026-12-01,009,T1-T2 preloader y portafolio sin marcadores,completo,1.5,0.7,0,0
+2026-12-01,009,T3 WhatsApp con contexto y UTM,estándar,1.5,0.7,1,0
+2026-12-01,009,T4 banner de conversión en demos,estándar,1,0.4,0,0
+2026-12-01,009,T5-T6 demo de gestión y sección de demos,estándar,6,1.5,1,0
+2026-12-01,009,T7 propuestas 3.1 y 3.2,estándar,1,0.3,0,0
