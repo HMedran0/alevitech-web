@@ -1,3 +1,4 @@
+import "../../../compartido/banner-demo";
 import { cambiarCantidad, formatoCOP, mensajeWhatsApp, totales, urlWhatsApp, validarPedido, type DatosPedido, type Linea } from "../lib/pedido";
 
 type Datos = {
