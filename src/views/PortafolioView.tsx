@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeader";
 import { t } from "@/content/ui";
 import { ruta, type Lang } from "@/lib/i18n";
+import { conOrigen } from "@/lib/origen";
 
 export function PortafolioView({ lang }: { lang: Lang }) {
   const P = t(lang).portafolio;
@@ -20,7 +21,7 @@ export function PortafolioView({ lang }: { lang: Lang }) {
         <PortfolioGrid lang={lang} />
       </section>
       <CtaBanda tono="cian" titulo={P.ctaTitulo} texto={P.ctaTexto}>
-        <ButtonLink href={ruta("contacto", lang)}>{P.ctaBoton}</ButtonLink>
+        <ButtonLink href={conOrigen(ruta("contacto", lang), "portafolio")}>{P.ctaBoton}</ButtonLink>
       </CtaBanda>
     </>
   );

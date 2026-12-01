@@ -30,21 +30,33 @@ export const BUSINESS = {
   },
 } as const;
 
-/** Enlace de WhatsApp con mensaje prellenado y un código de origen para medir conversiones. */
-export function buildWhatsAppLink(
-  origen: string,
-  extra?: string,
-  lang: "es" | "en" = "es",
-): string {
+type OpcionesWhatsApp = {
+  /** Qué quiere cotizar el visitante: un servicio, una demo o un proyecto del portafolio. */
+  tema?: string;
+  /** Texto adicional en una línea aparte (p. ej. el resumen del formulario). */
+  extra?: string;
+  lang?: "es" | "en";
+};
+
+/**
+ * Enlace de WhatsApp con mensaje prellenado según el botón pulsado y un código de origen
+ * (ref.) para medir de dónde llegan las conversaciones (spec 009 · 3.3).
+ */
+export function buildWhatsAppLink(origen: string, opciones: OpcionesWhatsApp = {}): string {
+  const { tema, extra, lang = "es" } = opciones;
   const code = origen
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, "");
-  const saludo =
+  const frase =
     lang === "en"
-      ? "Hi ALEVITECH, I'd like information about a project"
-      : "Hola ALEVITECH, quiero información sobre un proyecto";
-  const text = `${saludo} [${code}]${extra ? ` ${extra}` : ""}`;
+      ? tema
+        ? `Hi ALEVITECH, I'd like a quote for a project: ${tema}.`
+        : "Hi ALEVITECH, I'd like a quote for a project."
+      : tema
+        ? `Hola ALEVITECH, me interesa cotizar un proyecto de ${tema}.`
+        : "Hola ALEVITECH, me interesa cotizar un proyecto.";
+  const text = `${frase} (ref. ${code})${extra ? `\n${extra}` : ""}`;
   return `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
 }

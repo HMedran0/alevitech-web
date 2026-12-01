@@ -7,7 +7,9 @@ import { TipoProyecto } from "./TipoProyecto";
 import { Icon } from "@/components/ui/Icon";
 import { filtrarProyectos, filtros, proyectos, type Categoria } from "@/content/portafolio";
 import { t } from "@/content/ui";
+import { buildWhatsAppLink } from "@/config/business";
 import type { Lang } from "@/lib/i18n";
+import { conUtm } from "@/lib/origen";
 
 /** Rejilla del portafolio con filtro por servicio (estado local, sin recargar). */
 export function PortfolioGrid({ lang = "es" }: { lang?: Lang }) {
@@ -77,14 +79,23 @@ export function PortfolioGrid({ lang = "es" }: { lang?: Lang }) {
                 </ul>
                 {p.enlace ? (
                   <a
-                    href={p.enlace.href}
+                    href={conUtm(p.enlace.href, "portafolio")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-cian text-tinta hover:bg-cian-claro mt-auto inline-flex min-h-12 items-center gap-2 self-start rounded-full px-5 pt-0 font-semibold"
                   >
                     {p.enlace.label} <Icon name="flecha" size={16} strokeWidth={2.2} />
                   </a>
-                ) : null}
+                ) : (
+                  <a
+                    href={buildWhatsAppLink(`portafolio-${p.slug}`, { tema: p.titulo, lang })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-cian-claro hover:text-cian mt-auto inline-flex min-h-11 items-center gap-2 self-start font-semibold"
+                  >
+                    <Icon name="whatsapp" size={18} /> {P.cotizarSimilar}
+                  </a>
+                )}
               </article>
             </Card>
           </li>

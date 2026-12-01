@@ -5,6 +5,7 @@ import { useEffect, useId, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { NAV_IDS, t } from "@/content/ui";
 import { ruta } from "@/lib/i18n";
+import { conOrigen } from "@/lib/origen";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { esActiva, useLang } from "./useLang";
 
@@ -66,7 +67,7 @@ export function MobileMenu() {
           })}
         </ul>
         <Link
-          href={ruta("contacto", lang)}
+          href={conOrigen(ruta("contacto", lang), "cabecera")}
           className="bg-cian text-tinta mt-4.5 flex min-h-13 items-center justify-center rounded-full font-semibold"
         >
           {T.header.cta}

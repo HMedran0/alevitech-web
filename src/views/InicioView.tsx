@@ -11,6 +11,7 @@ import { proyectos } from "@/content/portafolio";
 import { proceso, servicios } from "@/content/servicios";
 import { t } from "@/content/ui";
 import { ruta, type Lang } from "@/lib/i18n";
+import { conOrigen, conUtm } from "@/lib/origen";
 
 export function InicioView({ lang }: { lang: Lang }) {
   const T = t(lang);
@@ -30,7 +31,7 @@ export function InicioView({ lang }: { lang: Lang }) {
           </h1>
           <p className="text-lead text-texto-3 max-w-[560px]">{I.lead}</p>
           <div className="mt-2 flex flex-wrap gap-3.5">
-            <ButtonLink href={ruta("contacto", lang)}>
+            <ButtonLink href={conOrigen(ruta("contacto", lang), "inicio")}>
               {I.empieza} <Icon name="flecha" size={18} strokeWidth={2.2} />
             </ButtonLink>
             <ButtonLink href={ruta("portafolio", lang)} variant="secundario">
@@ -104,7 +105,7 @@ export function InicioView({ lang }: { lang: Lang }) {
             <li key={p.slug}>
               {p.enlace ? (
                 <a
-                  href={p.enlace.href}
+                  href={conUtm(p.enlace.href, "inicio")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block h-full"
@@ -207,9 +208,11 @@ export function InicioView({ lang }: { lang: Lang }) {
       </section>
 
       <CtaBanda titulo={I.ctaTitulo} texto={I.ctaTexto}>
-        <ButtonLink href={ruta("contacto", lang)}>{T.comun.conversemos}</ButtonLink>
+        <ButtonLink href={conOrigen(ruta("contacto", lang), "inicio-final")}>
+          {T.comun.conversemos}
+        </ButtonLink>
         <ButtonLink
-          href={buildWhatsAppLink(lang === "en" ? "HOME" : "INICIO", undefined, lang)}
+          href={buildWhatsAppLink(lang === "en" ? "HOME" : "INICIO", { lang })}
           variant="secundario"
         >
           {T.comun.whatsapp}

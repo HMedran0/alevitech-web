@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useOrigen } from "./useOrigen";
 import { Icon } from "@/components/ui/Icon";
 import { BUSINESS, buildWhatsAppLink } from "@/config/business";
 import { servicios, type ServicioSlug } from "@/content/servicios";
@@ -40,6 +41,8 @@ export function ContactForm({ lang = "es" }: { lang?: Lang }) {
   });
   const [errores, setErrores] = useState<ErroresContacto>({});
   const [listo, setListo] = useState(false);
+  // Contexto del botón que trajo al visitante (spec 009 · 3.3).
+  const origen = useOrigen();
 
   const set = <K extends keyof DatosContacto>(k: K, v: DatosContacto[K]) =>
     setDatos((d) => ({ ...d, [k]: v }));
@@ -72,9 +75,12 @@ export function ContactForm({ lang = "es" }: { lang?: Lang }) {
         <div className="flex flex-wrap gap-3">
           <a
             href={buildWhatsAppLink(
-              lang === "en" ? "CONTACTFORM" : "FORMULARIO",
-              `\n${resumen}`,
-              lang,
+              `${lang === "en" ? "contactform" : "formulario"}-${origen.origen ?? ""}`,
+              {
+                tema: datos.servicios.map((x) => nombres[x] ?? x).join(", ") || origen.tema,
+                extra: resumen,
+                lang,
+              },
             )}
             target="_blank"
             rel="noopener noreferrer"

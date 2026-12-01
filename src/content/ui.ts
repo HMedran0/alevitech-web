@@ -111,6 +111,7 @@ const es = {
     ctaTexto:
       "Agenda una sesión de diagnóstico y te recomendamos la combinación correcta para tu proyecto.",
     ctaBoton: "Agendar diagnóstico",
+    cotizar: "Cotizar este servicio",
   },
   portafolio: {
     eyebrow: "Portafolio",
@@ -122,6 +123,7 @@ const es = {
     proyectos: "proyectos",
     tecnologias: "Tecnologías",
     tipoCliente: "Caso real",
+    cotizarSimilar: "Cotizar algo similar",
     tipoDemo: "Demo en vivo",
     tipoConceptual: "Proyecto conceptual",
     demosEyebrow: "Pruébalas tú mismo",
@@ -309,6 +311,7 @@ const en: Dicc = {
     ctaTexto:
       "Book an assessment session and we'll recommend the right combination for your project.",
     ctaBoton: "Book an assessment",
+    cotizar: "Get a quote",
   },
   portafolio: {
     eyebrow: "Portfolio",
@@ -320,6 +323,7 @@ const en: Dicc = {
     proyectos: "projects",
     tecnologias: "Technologies",
     tipoCliente: "Client project",
+    cotizarSimilar: "Get a quote for something similar",
     tipoDemo: "Live demo",
     tipoConceptual: "Concept project",
     demosEyebrow: "Try them yourself",
