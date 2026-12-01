@@ -4,9 +4,13 @@
   "private": true,
   "description": "Sitio web de ALEVITECH — software a la medida, IA y motion graphics 3D.",
   "scripts": {
+    "predev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/optimizar-imagenes.ts",
     "dev": "next dev",
+    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/optimizar-imagenes.ts",
     "build": "next build",
-    "start": "next start",
+    "postbuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generar-headers.ts",
+    "start": "npx serve out -l 3000",
+    "deploy": "npm run build && npx wrangler deploy",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
@@ -15,7 +19,7 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.18"
   },
   "dependencies": {
     "marked": "18.4.0",
@@ -33,6 +37,7 @@
     "postcss": "8.5.34",
     "prettier": "3.10.1",
     "prettier-plugin-tailwindcss": "0.8.1",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "5.5.4",
     "vitest": "5.1.2"

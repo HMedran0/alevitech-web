@@ -1,0 +1,9 @@
+{
+  "name": "Brasa Norte (demo)",
+  "short_name": "Brasa Norte",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7EE",
+  "theme_color": "#E2453A",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

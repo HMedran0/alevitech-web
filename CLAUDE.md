@@ -12,8 +12,8 @@ conexiones lentas. Diseño aprobado en el canvas de Claude (enlace en `docs/dise
 
 ## Stack
 
-Next.js 16 (App Router, estático) · React 19 · TypeScript estricto · Tailwind CSS 4 · Vitest ·
-fuentes autoalojadas (Inter y Space Grotesk variables) · despliegue previsto en Vercel (ADR-001).
+Next.js 16 (App Router, `output: "export"`) · React 19 · TypeScript estricto · Tailwind CSS 4 · Vitest ·
+fuentes autoalojadas (Inter y Space Grotesk variables) · export estático en Cloudflare Workers (ADR-008).
 
 ## Comandos
 
@@ -21,7 +21,8 @@ fuentes autoalojadas (Inter y Space Grotesk variables) · despliegue previsto en
 - Desarrollo: `npm run dev` → http://localhost:3000
 - Pruebas: `npm test`
 - Lint y tipos: `npm run lint` · `npm run typecheck`
-- Build: `npm run build`
+- Build: `npm run build` (genera imágenes .webp antes y `out/_headers` después)
+- Publicar: automático al hacer push a `main` (Cloudflare Workers Builds); manual: `npm run deploy`
 - Todo junto (debe pasar antes de cada commit): `npm run check`
 
 ## Al empezar cada sesión
@@ -50,7 +51,7 @@ fuentes autoalojadas (Inter y Space Grotesk variables) · despliegue previsto en
 - `src/config/business.ts` — ÚNICA fuente de datos de la empresa; `site.ts` — URL, menú e indexación
 - `src/lib/` — lógica pura (seo, validación de contacto)
 - `public/images/` — imágenes publicadas · `assets/marca/` — originales HD, no publicados
-- `scripts/generar-assets.py` — regenera los SVG de marca e ilustraciones
+- `scripts/generar-marca.py` — logo, íconos, Open Graph y hero · `scripts/generar-assets.py` — ilustraciones
 
 ## Convenciones de código
 

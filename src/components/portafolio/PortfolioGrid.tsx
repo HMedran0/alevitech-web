@@ -3,21 +3,25 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
-import { FILTROS, PROYECTOS, filtrarProyectos, type Categoria } from "@/content/portafolio";
+import { Icon } from "@/components/ui/Icon";
+import { filtrarProyectos, filtros, proyectos, type Categoria } from "@/content/portafolio";
+import { t } from "@/content/ui";
+import type { Lang } from "@/lib/i18n";
 
 /** Rejilla del portafolio con filtro por servicio (estado local, sin recargar). */
-export function PortfolioGrid() {
+export function PortfolioGrid({ lang = "es" }: { lang?: Lang }) {
   const [filtro, setFiltro] = useState<Categoria | "todos">("todos");
-  const visibles = filtrarProyectos(PROYECTOS, filtro);
+  const P = t(lang).portafolio;
+  const visibles = filtrarProyectos(proyectos(lang), filtro);
 
   return (
     <>
       <div
         role="group"
-        aria-label="Filtrar proyectos por servicio"
+        aria-label={P.filtroAria}
         className="border-linea flex flex-wrap gap-2.5 border-b pb-7"
       >
-        {FILTROS.map((f) => {
+        {filtros(lang).map((f) => {
           const on = f.valor === filtro;
           return (
             <button
@@ -37,7 +41,7 @@ export function PortfolioGrid() {
         })}
       </div>
       <p className="sr-only" aria-live="polite">
-        {visibles.length} {visibles.length === 1 ? "proyecto" : "proyectos"}
+        {visibles.length} {visibles.length === 1 ? P.proyecto : P.proyectos}
       </p>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-6 pt-9">
         {visibles.map((p) => (
@@ -53,22 +57,32 @@ export function PortfolioGrid() {
               />
               <article className="flex flex-1 flex-col gap-3 p-6">
                 <span
-                  className={`text-[13px] font-semibold tracking-[0.08em] uppercase ${p.categoria === "motion" ? "text-chispa" : "text-cian"}`}
+                  className={`text-[13px] font-semibold tracking-[0.08em] uppercase ${p.categoria === "motion" || p.categoria === "tiendas" ? "text-chispa" : "text-cian"}`}
                 >
                   {p.etiqueta}
                 </span>
                 <h2 className="font-display text-[23px] leading-tight font-semibold">{p.titulo}</h2>
                 <p className="text-apagado text-[15px] leading-relaxed">{p.descripcion}</p>
-                <ul className="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologías">
-                  {p.tags.map((t) => (
+                <ul className="flex flex-wrap gap-2 pt-1" aria-label={P.tecnologias}>
+                  {p.tags.map((tag) => (
                     <li
-                      key={t}
+                      key={tag}
                       className="bg-superficie-2 text-apagado rounded-lg px-3 py-1.5 text-[13px]"
                     >
-                      {t}
+                      {tag}
                     </li>
                   ))}
                 </ul>
+                {p.enlace ? (
+                  <a
+                    href={p.enlace.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-cian text-tinta hover:bg-cian-claro mt-auto inline-flex min-h-12 items-center gap-2 self-start rounded-full px-5 pt-0 font-semibold"
+                  >
+                    {p.enlace.label} <Icon name="flecha" size={16} strokeWidth={2.2} />
+                  </a>
+                ) : null}
               </article>
             </Card>
           </li>

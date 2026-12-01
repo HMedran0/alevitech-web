@@ -30,8 +30,18 @@ describe("invariantes del sitio", () => {
     }
   });
 
-  it("hay exactamente 5 servicios y cada imagen de contenido existe en /public", () => {
-    expect(SERVICIOS.map((s) => s.slug)).toEqual(["backend", "frontend", "ia", "medida", "motion"]);
+  // Spec 003, aprobada explícitamente por el Director el 2026-11-30: 8 líneas de servicio.
+  it("hay exactamente 8 servicios y cada imagen de contenido existe en /public", () => {
+    expect(SERVICIOS.map((s) => s.slug)).toEqual([
+      "medida",
+      "ia",
+      "tiendas",
+      "seo",
+      "saas",
+      "ciberseguridad",
+      "consultoria",
+      "motion",
+    ]);
     const imgs = [
       ...SERVICIOS.map((s) => s.imagen.src),
       ...PROYECTOS.map((p) => p.imagen.src),

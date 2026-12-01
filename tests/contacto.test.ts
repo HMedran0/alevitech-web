@@ -39,3 +39,24 @@ describe("resumenContacto", () => {
     expect(r).not.toContain("Teléfono");
   });
 });
+
+describe("validarContacto: límites y otro idioma", () => {
+  it("rechaza entradas demasiado largas (OWASP ASVS V5)", () => {
+    const e = validarContacto({ ...OK, mensaje: "x".repeat(2001), nombre: "y".repeat(101) });
+    expect(e.mensaje).toMatch(/2000/);
+    expect(e.nombre).toMatch(/100/);
+  });
+  it("devuelve los mensajes en inglés", () => {
+    expect(validarContacto({ ...OK, correo: "x" }, "en").correo).toMatch(/valid email/);
+  });
+});
+
+describe("rangos de presupuesto (sin cifras inventadas)", () => {
+  it("quedan como marcadores hasta que el Director los defina", async () => {
+    const { UI } = await import("../src/content/ui");
+    for (const l of ["es", "en"] as const) {
+      const r = UI[l].form.presupuestos.split("|").slice(1);
+      expect(r.every((x: string) => /^\[.+\]$/.test(x))).toBe(true);
+    }
+  });
+});

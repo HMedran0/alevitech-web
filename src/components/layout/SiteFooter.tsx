@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { BUSINESS } from "@/config/business";
-import { NAV } from "@/config/site";
-import { SERVICIOS } from "@/content/servicios";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { BUSINESS } from "@/config/business";
+import { servicios } from "@/content/servicios";
+import { NAV_IDS, t } from "@/content/ui";
+import { ruta } from "@/lib/i18n";
+import { useLang } from "./useLang";
 
 const REDES: { key: keyof typeof BUSINESS.social; label: string; icon: IconName }[] = [
   { key: "linkedin", label: "LinkedIn", icon: "linkedin" },
@@ -15,6 +19,8 @@ const REDES: { key: keyof typeof BUSINESS.social; label: string; icon: IconName 
 const H = "font-display mb-1.5 text-[15px] font-semibold tracking-[0.08em] text-texto uppercase";
 
 export function SiteFooter() {
+  const { lang } = useLang();
+  const T = t(lang);
   const redes = REDES.filter((r) => BUSINESS.social[r.key]);
   return (
     <footer className="border-linea bg-pie border-t pb-[env(safe-area-inset-bottom)]">
@@ -27,7 +33,7 @@ export function SiteFooter() {
             height={34}
             className="h-8.5 w-auto self-start"
           />
-          <p className="text-apagado text-[15px] leading-relaxed">{BUSINESS.description}</p>
+          <p className="text-apagado text-[15px] leading-relaxed">{T.footer.descripcion}</p>
           {redes.length > 0 ? (
             <ul className="flex flex-wrap gap-2.5">
               {redes.map((r) => (
@@ -46,40 +52,52 @@ export function SiteFooter() {
             </ul>
           ) : null}
         </div>
-        <nav aria-label="Pie de página" className="flex flex-col gap-2">
-          <h2 className={H}>Navegación</h2>
-          {NAV.map((n) => (
+        <nav aria-label={T.footer.pie} className="flex flex-col gap-2">
+          <h2 className={H}>{T.footer.navegacion}</h2>
+          {NAV_IDS.map((id) => (
             <Link
-              key={n.href}
-              href={n.href}
+              key={id}
+              href={ruta(id, lang)}
               className="text-apagado hover:text-chispa-clara py-1 text-[15px]"
             >
-              {n.label}
+              {T.nav[id]}
             </Link>
           ))}
+          <Link
+            href={ruta("blog", lang)}
+            className="text-apagado hover:text-chispa-clara py-1 text-[15px]"
+          >
+            {T.nav.blog}
+          </Link>
         </nav>
-        <div className="flex flex-col gap-3">
-          <h2 className={H}>Servicios</h2>
-          {SERVICIOS.map((s) => (
+        <div className="flex flex-col gap-2">
+          <h2 className={H}>{T.footer.servicios}</h2>
+          {servicios(lang).map((s) => (
             <Link
               key={s.slug}
-              href={`/servicios#${s.slug}`}
-              className="text-apagado hover:text-chispa-clara text-[15px]"
+              href={`${ruta("servicios", lang)}#${s.slug}`}
+              className="text-apagado hover:text-chispa-clara py-0.5 text-[15px]"
             >
               {s.nombre}
             </Link>
           ))}
         </div>
         <div className="text-apagado flex flex-col gap-3 text-[15px]">
-          <h2 className={H}>Contacto</h2>
-          <span>{BUSINESS.email}</span>
-          <span>{BUSINESS.phoneDisplay}</span>
-          <span>{BUSINESS.city}</span>
+          <h2 className={H}>{T.footer.contacto}</h2>
+          <a href={`mailto:${BUSINESS.email}`} className="hover:text-chispa-clara">
+            {BUSINESS.email}
+          </a>
+          <a href={`tel:+${BUSINESS.whatsapp}`} className="hover:text-chispa-clara">
+            {BUSINESS.phoneDisplay}
+          </a>
+          <span>{lang === "en" ? BUSINESS.addressEn : BUSINESS.address}</span>
         </div>
       </div>
       <div className="contenedor border-linea-suave text-tenue flex flex-wrap justify-between gap-3 border-t pt-5 pb-8 text-sm">
-        <span>© {new Date().getFullYear()} ALEVITECH. Todos los derechos reservados.</span>
-        <span>Hecho con código, datos y creatividad.</span>
+        <span>
+          © {new Date().getFullYear()} ALEVITECH. {T.footer.derechos}
+        </span>
+        <span>{T.footer.lema}</span>
       </div>
     </footer>
   );

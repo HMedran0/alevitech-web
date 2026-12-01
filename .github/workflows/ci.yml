@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
 jobs:
   verificar:
     runs-on: ubuntu-latest
@@ -14,6 +16,8 @@ jobs:
           cache: npm
       - name: Instalar
         run: npm ci
+      - name: Auditoría de dependencias
+        run: npm audit --omit=dev --audit-level=high
       - name: Lint
         run: npm run lint
       - name: Tipos
@@ -24,3 +28,19 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+  demo-catalogo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demos/catalogo-comida-rapida
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: demos/catalogo-comida-rapida/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm test
+      - run: npm run build

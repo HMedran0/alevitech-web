@@ -1,9 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked, type Tokens } from "marked";
+import type { Lang } from "@/lib/i18n";
 
 /** Carpeta de los artículos: un archivo Markdown por artículo (spec 002 · R3.1). */
 export const BLOG_DIR = join(process.cwd(), "content", "blog");
+/** Español en content/blog, inglés en content/blog/en (spec 007). */
+export const BLOG_DIRS: Record<Lang, string> = { es: BLOG_DIR, en: join(BLOG_DIR, "en") };
 export const PALABRAS_POR_MINUTO = 200;
 
 export type Articulo = {
@@ -97,7 +100,14 @@ export function parseArticulo(slug: string, raw: string): Articulo {
 }
 
 /** Artículos ordenados del más reciente al más antiguo. Por defecto solo los publicados. */
-export function cargarArticulos({ incluirBorradores = false, dir = BLOG_DIR } = {}): Articulo[] {
+type OpcionesCarga = { incluirBorradores?: boolean; lang?: Lang; dir?: string };
+
+export function cargarArticulos({
+  incluirBorradores = false,
+  lang = "es",
+  dir,
+}: OpcionesCarga = {}): Articulo[] {
+  dir ??= BLOG_DIRS[lang];
   return readdirSync(dir)
     .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
     .map((f) => parseArticulo(f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")))
@@ -108,8 +118,11 @@ export function cargarArticulos({ incluirBorradores = false, dir = BLOG_DIR } = 
 }
 
 /** Artículo publicado por slug; undefined si no existe o es borrador (→ 404, R2.3). */
-export function obtenerArticulo(slug: string, { dir = BLOG_DIR } = {}): Articulo | undefined {
-  return cargarArticulos({ dir }).find((a) => a.slug === slug);
+export function obtenerArticulo(
+  slug: string,
+  { lang = "es", dir }: Omit<OpcionesCarga, "incluirBorradores"> = {},
+): Articulo | undefined {
+  return cargarArticulos({ lang, dir }).find((a) => a.slug === slug);
 }
 
 /** Hasta n artículos relacionados: primero la misma categoría, luego los más recientes (R2.2). */
@@ -182,8 +195,8 @@ export function markdownAHtml(md: string): string {
 }
 
 /** Fecha legible en español de Colombia, sin depender de la zona horaria del servidor. */
-export function fechaLegible(fecha: string): string {
-  return new Intl.DateTimeFormat("es-CO", {
+export function fechaLegible(fecha: string, lang: Lang = "es"): string {
+  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-CO", {
     day: "numeric",
     month: "long",
     year: "numeric",

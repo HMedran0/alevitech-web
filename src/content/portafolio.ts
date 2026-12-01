@@ -1,6 +1,7 @@
-import type { Servicio } from "./servicios";
+import type { Lang } from "@/lib/i18n";
+import { servicios, type ServicioSlug } from "./servicios";
 
-export type Categoria = Servicio["slug"];
+export type Categoria = ServicioSlug;
 
 export type Proyecto = {
   slug: string;
@@ -12,7 +13,12 @@ export type Proyecto = {
   tags: readonly string[];
   imagen: { src: string; alt: string };
   destacado?: boolean;
+  /** Demo o sitio en vivo que el visitante puede abrir. */
+  enlace?: { href: string; label: string };
 };
+
+/** URL pública de la demo de catálogo (spec 008). */
+export const DEMO_CATALOGO_URL = "https://demo-catalogo.alevitech.com";
 
 export const PROYECTOS: readonly Proyecto[] = [
   {
@@ -30,9 +36,24 @@ export const PROYECTOS: readonly Proyecto[] = [
     destacado: true,
   },
   {
+    slug: "demo-catalogo",
+    categoria: "tiendas",
+    etiqueta: "Tiendas en línea · Demo en vivo",
+    titulo: "Catálogo con pedidos por WhatsApp",
+    descripcion:
+      "Demo de un negocio de comida rápida: el cliente elige productos, ajusta cantidades, escribe su dirección y envía el pedido armado por WhatsApp. Sin registro.",
+    tags: ["Astro", "WebP", "WhatsApp"],
+    imagen: {
+      src: "/images/portafolio/demo-catalogo.png",
+      alt: "Catálogo de comida rápida en un celular",
+    },
+    destacado: true,
+    enlace: { href: DEMO_CATALOGO_URL, label: "Abrir la demo" },
+  },
+  {
     slug: "app-movil",
-    categoria: "frontend",
-    etiqueta: "Frontend · App móvil",
+    categoria: "medida",
+    etiqueta: "Software a la medida · App móvil",
     titulo: "App móvil de operaciones en campo",
     descripcion:
       "[Cliente] — registro de trabajos y fotos sin conexión, sincroniza al volver la señal.",
@@ -42,7 +63,7 @@ export const PROYECTOS: readonly Proyecto[] = [
   {
     slug: "automatizacion-ia",
     categoria: "ia",
-    etiqueta: "Automatización con IA",
+    etiqueta: "IA y automatización",
     titulo: "Asistente inteligente de atención",
     descripcion:
       "[Cliente] — clasifica solicitudes, responde preguntas frecuentes y escala casos al equipo.",
@@ -51,12 +72,11 @@ export const PROYECTOS: readonly Proyecto[] = [
       src: "/images/portafolio/automatizacion-ia.png",
       alt: "Diagrama de un flujo automatizado con IA",
     },
-    destacado: true,
   },
   {
     slug: "api-backend",
-    categoria: "backend",
-    etiqueta: "Backend",
+    categoria: "medida",
+    etiqueta: "Software a la medida · Integraciones",
     titulo: "API de integración y pagos",
     descripcion: "[Cliente] — API central que conecta tienda, facturación y pasarela de pagos.",
     tags: ["Python", "REST", "Docker"],
@@ -80,8 +100,8 @@ export const PROYECTOS: readonly Proyecto[] = [
   },
   {
     slug: "sitio-web",
-    categoria: "frontend",
-    etiqueta: "Frontend · Sitio web",
+    categoria: "seo",
+    etiqueta: "Posicionamiento local (SEO) · Sitio web",
     titulo: "Sitio web corporativo",
     descripcion:
       "[Cliente] — sitio rápido, optimizado para buscadores y con formulario de cotización.",
@@ -90,19 +110,92 @@ export const PROYECTOS: readonly Proyecto[] = [
   },
 ] as const;
 
-export const FILTROS: readonly { valor: Categoria | "todos"; label: string }[] = [
-  { valor: "todos", label: "Todos" },
-  { valor: "backend", label: "Backend" },
-  { valor: "frontend", label: "Frontend" },
-  { valor: "ia", label: "Automatización con IA" },
-  { valor: "medida", label: "Software a la medida" },
-  { valor: "motion", label: "Motion 3D" },
-];
+const EN: Record<
+  string,
+  Pick<Proyecto, "etiqueta" | "titulo" | "descripcion"> & { alt: string; label?: string }
+> = {
+  "plataforma-gestion": {
+    etiqueta: "Custom software · AI",
+    titulo: "Business management platform",
+    descripcion:
+      "[Client] — quotes, inventory, customers and reports in one system with an AI assistant.",
+    alt: "Business management dashboard",
+  },
+  "demo-catalogo": {
+    etiqueta: "Online stores · Live demo",
+    titulo: "Catalog with WhatsApp ordering",
+    descripcion:
+      "Demo for a fast-food business: customers pick products, adjust quantities, enter their address and send the ready-made order on WhatsApp. No sign-up.",
+    alt: "Fast-food catalog on a phone",
+    label: "Open the demo",
+  },
+  "app-movil": {
+    etiqueta: "Custom software · Mobile app",
+    titulo: "Field operations mobile app",
+    descripcion: "[Client] — logs jobs and photos offline and syncs when the signal returns.",
+    alt: "Two screens of a mobile app",
+  },
+  "automatizacion-ia": {
+    etiqueta: "AI and automation",
+    titulo: "Smart customer service assistant",
+    descripcion:
+      "[Client] — sorts requests, answers frequent questions and escalates cases to the team.",
+    alt: "Diagram of an AI-automated workflow",
+  },
+  "api-backend": {
+    etiqueta: "Custom software · Integrations",
+    titulo: "Integration and payments API",
+    descripcion: "[Client] — central API connecting the store, invoicing and the payment gateway.",
+    alt: "Code editor and API endpoints",
+  },
+  "motion-3d": {
+    etiqueta: "3D motion graphics",
+    titulo: "3D launch animation",
+    descripcion: "[Client] — 4K 3D product piece with social media versions.",
+    alt: "3D scene with a cube and an animation timeline",
+  },
+  "sitio-web": {
+    etiqueta: "Local search (SEO) · Website",
+    titulo: "Corporate website",
+    descripcion: "[Client] — fast, search-optimized site with a quote request form.",
+    alt: "Mockup of a corporate website",
+  },
+};
+
+export const PROYECTOS_EN: readonly Proyecto[] = PROYECTOS.map((p) => {
+  const t = EN[p.slug];
+  return {
+    ...p,
+    etiqueta: t.etiqueta,
+    titulo: t.titulo,
+    descripcion: t.descripcion,
+    imagen: { ...p.imagen, alt: t.alt },
+    enlace: p.enlace ? { ...p.enlace, label: t.label ?? p.enlace.label } : undefined,
+  };
+});
+
+export function proyectos(lang: Lang): readonly Proyecto[] {
+  return lang === "en" ? PROYECTOS_EN : PROYECTOS;
+}
+
+/** Filtros: "Todos" + solo las líneas que tienen proyectos, en el orden del catálogo (spec 003 · R2.1). */
+export function filtros(lang: Lang): readonly { valor: Categoria | "todos"; label: string }[] {
+  const usadas = new Set(PROYECTOS.map((p) => p.categoria));
+  return [
+    { valor: "todos", label: lang === "en" ? "All" : "Todos" },
+    ...servicios(lang)
+      .filter((s) => usadas.has(s.slug))
+      .map((s) => ({ valor: s.slug, label: s.nombre })),
+  ];
+}
+
+/** Compatibilidad: filtros en español. */
+export const FILTROS = filtros("es");
 
 /** Lógica pura del filtro (probada en tests/portafolio.test.ts). */
 export function filtrarProyectos(
-  proyectos: readonly Proyecto[],
+  lista: readonly Proyecto[],
   filtro: Categoria | "todos",
 ): readonly Proyecto[] {
-  return filtro === "todos" ? proyectos : proyectos.filter((p) => p.categoria === filtro);
+  return filtro === "todos" ? lista : lista.filter((p) => p.categoria === filtro);
 }

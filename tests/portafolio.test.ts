@@ -13,3 +13,17 @@ describe("filtro del portafolio (spec 001 · R3.2)", () => {
     }
   });
 });
+
+describe("filtros derivados (spec 003 · R2.1)", () => {
+  it("cada categoría con proyectos tiene exactamente un filtro, en ambos idiomas", async () => {
+    const { filtros, proyectos } = await import("@/content/portafolio");
+    for (const lang of ["es", "en"] as const) {
+      const categorias = [...new Set(proyectos(lang).map((p) => p.categoria))].sort();
+      const valores = filtros(lang)
+        .map((f) => f.valor)
+        .filter((v) => v !== "todos")
+        .sort();
+      expect(valores).toEqual(categorias);
+    }
+  });
+});
