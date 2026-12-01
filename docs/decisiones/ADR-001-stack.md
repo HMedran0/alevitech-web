@@ -1,7 +1,7 @@
 # ADR-001: Stack del sitio — Next.js 16 estático, Tailwind 4 y Vercel
 
 - Fecha: 2026-11-30
-- Estado: aceptada
+- Estado: aceptada; hosting reemplazado por ADR-008 (Cloudflare)
 
 ## Contexto
 

@@ -51,7 +51,7 @@ fuentes autoalojadas (Inter y Space Grotesk variables) · export estático en Cl
 - `src/config/business.ts` — ÚNICA fuente de datos de la empresa; `site.ts` — URL, menú e indexación
 - `src/lib/` — lógica pura (seo, validación de contacto)
 - `public/images/` — imágenes publicadas · `assets/marca/` — originales HD, no publicados
-- `scripts/generar-assets.py` — regenera los SVG de marca e ilustraciones
+- `scripts/generar-marca.py` — logo, íconos, Open Graph y hero · `scripts/generar-assets.py` — ilustraciones
 
 ## Convenciones de código
 

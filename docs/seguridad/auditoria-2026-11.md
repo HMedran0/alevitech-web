@@ -40,7 +40,7 @@ form-action restringido a WhatsApp y mailto; upgrade-insecure-requests) · `Stri
 `Permissions-Policy` (cámara, micrófono, ubicación, pagos y USB desactivados) · `Cross-Origin-Opener-Policy: same-origin` ·
 `Cross-Origin-Resource-Policy: same-site`.
 
-Evidencia: `tests/seguridad.test.ts` (4 pruebas) y `curl -I` sobre el build de producción; las 7 rutas
+Evidencia: `tests/seguridad.test.ts` (5 pruebas) y `curl -I` sobre el build de producción; las 7 rutas
 principales cargan sin errores de consola con la CSP activa.
 
 ## Recomendaciones de configuración (Cloudflare)
