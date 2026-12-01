@@ -1,4 +1,4 @@
-"""Genera los assets vectoriales de ALEVITECH (SVG): logo, ilustraciones y portadas.
+"""Genera las ilustraciones y portadas de ALEVITECH (SVG). El logo y el hero: scripts/generar-marca.py.
 
 Uso:  pip install fonttools brotli
       python scripts/generar-assets.py
@@ -75,21 +75,7 @@ def wordmark(x, y, size, light=True):
     b, wb = word("TECH", x + wa + size * 0.04, y, size, C["cyan"] if light else C["cyanD"])
     return a + b, wa + wb + size * 0.04
 
-# Isotipo solo
-save("alevitech-isotipo", ISO_DEFS + isotipo(), 132, 124)
-# App icon / favicon
-icon = ISO_DEFS + f'<rect width="512" height="512" rx="112" fill="{C["s1"]}"/><rect x="1.5" y="1.5" width="509" height="509" rx="110" fill="none" stroke="{C["line"]}" stroke-width="3"/>' + isotipo(108, 118, 2.3)
-save("alevitech-app-icon", icon, 512, 512)
-# Horizontal (fondo oscuro y claro)
-for light, nm in ((True, "alevitech-logo-horizontal-oscuro"), (False, "alevitech-logo-horizontal-claro")):
-    wm, ww = wordmark(150, 92, 78, light)
-    W = int(150 + ww + 10)
-    save(nm, ISO_DEFS + isotipo(0, 0, 1.0) + wm, W, 124)
-# Vertical
-wm, ww = wordmark(0, 0, 64, True)
-vw = int(ww + 20)
-wm, _ = wordmark(10, 330, 64, True)
-save("alevitech-logo-vertical", ISO_DEFS + isotipo((vw - 132 * 2) / 2, 10, 2.0) + wm, vw, 350)
+# Logo, íconos y hero viven en scripts/generar-marca.py (marca v2); aquí solo ilustraciones.
 
 # ---------------- Extrusión 3D genérica ----------------
 def extrude(poly, d, front, side, back, hl=None):
@@ -168,7 +154,7 @@ def hero():
         g.append(f'<g fill="none" stroke="{C["cyan"]}" stroke-opacity="0.5" stroke-width="1.5"><circle cx="{cx}" cy="{cy}" r="{r}" stroke-dasharray="{r*1.6:.0f} {r*0.5:.0f}"/><circle cx="{cx}" cy="{cy}" r="{r*0.55:.0f}" stroke-opacity="0.3"/>{ticks}</g>')
     save("hero-a-3d", "".join(g), W, H)
 
-hero()
+# hero() quedó reemplazado por el hero de generar-marca.py
 
 # ---------------- Isométrico ----------------
 COS, SIN = math.cos(math.pi/6), math.sin(math.pi/6)

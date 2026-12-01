@@ -185,7 +185,7 @@
   }
   .ldr-bar {
     transform-box: fill-box;
-    transform-origin: left center;
+    transform-origin: left bottom;
     animation: ldr-bar 1.6s ease-in-out infinite alternate;
   }
   .ldr-dot {
