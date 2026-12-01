@@ -171,8 +171,7 @@ const es = {
     empresaPh: "Nombre de tu empresa",
     servicios: "¿Qué servicio te interesa? (puedes elegir varios)",
     presupuesto: "Presupuesto estimado",
-    presupuestos:
-      "Aún no lo sé|Menos de 3 millones COP|De 3 a 10 millones COP|Más de 10 millones COP",
+    presupuestos: "Aún no lo sé|[Rango 1]|[Rango 2]|[Rango 3]",
     mensaje: "Cuéntanos tu proyecto",
     mensajePh: "¿Qué problema quieres resolver? ¿Para cuándo lo necesitas?",
     acepta:
@@ -364,7 +363,7 @@ const en: Dicc = {
     empresaPh: "Your company name",
     servicios: "Which service are you interested in? (choose any)",
     presupuesto: "Estimated budget",
-    presupuestos: "Not sure yet|Under COP 3 million|COP 3 to 10 million|Over COP 10 million",
+    presupuestos: "Not sure yet|[Range 1]|[Range 2]|[Range 3]",
     mensaje: "Tell us about your project",
     mensajePh: "What problem do you want to solve? When do you need it?",
     acepta:

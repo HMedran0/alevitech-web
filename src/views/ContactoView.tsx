@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ContactForm } from "@/components/contacto/ContactForm";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Eyebrow } from "@/components/ui/SectionHeader";
@@ -60,20 +59,6 @@ export function ContactoView({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <div className="rounded-tarjeta border-linea overflow-hidden border">
-            <Image
-              src="/images/contacto/mapa.png"
-              alt={
-                lang === "en"
-                  ? "Stylized map with a location pin"
-                  : "Mapa estilizado con un marcador de ubicación"
-              }
-              width={1400}
-              height={980}
-              sizes="(min-width: 960px) 360px, 100vw"
-              className="aspect-10/7 w-full object-cover"
-            />
-          </div>
           <a
             href={buildWhatsAppLink(lang === "en" ? "CONTACT" : "CONTACTO", undefined, lang)}
             target="_blank"

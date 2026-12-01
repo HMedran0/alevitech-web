@@ -23,7 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: abs(RUTAS[id][lang]),
       changeFrequency: "monthly" as const,
       priority: prioridad[id],
-      alternates: { languages: { [LOCALE.es]: abs(RUTAS[id].es), [LOCALE.en]: abs(RUTAS[id].en) } },
+      alternates: {
+        languages: {
+          [LOCALE.es]: abs(RUTAS[id].es),
+          [LOCALE.en]: abs(RUTAS[id].en),
+          "x-default": abs(RUTAS[id].es),
+        },
+      },
     })),
   );
   const inverso = Object.fromEntries(Object.entries(TRADUCCIONES_BLOG).map(([es, en]) => [en, es]));

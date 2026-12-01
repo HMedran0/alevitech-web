@@ -1,5 +1,5 @@
 /**
- * Idiomas y rutas equivalentes (spec 007, ADR-006).
+ * Idiomas y rutas equivalentes (spec 007, ADR-005).
  * Español en la raíz (/servicios) e inglés bajo /en (/en/services).
  */
 export const LANGS = ["es", "en"] as const;

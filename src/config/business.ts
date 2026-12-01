@@ -10,7 +10,7 @@ export const BUSINESS = {
   taglineEn: "End-to-end tech solutions for your business",
   description:
     "Desarrollo de software, inteligencia artificial y contenido digital 3D para empresas que quieren crecer con tecnología.",
-  /** Reenvío gratuito a la bandeja del Director con Cloudflare Email Routing (docs/operacion/correo.md). */
+  /** Reenvío gratuito a la bandeja del Director con Cloudflare Email Routing (docs/specs/004-datos-dominio). */
   email: "contacto@alevitech.com",
   phoneDisplay: "+57 321 805 0211",
   /** Formato internacional sin "+" ni espacios, para wa.me y tel:. */

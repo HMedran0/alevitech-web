@@ -6,4 +6,3 @@ Canonical: https://alevitech.com/.well-known/security.txt
 Policy: https://alevitech.com/.well-known/security.txt
 # Si encuentras una vulnerabilidad, escríbenos con los pasos para reproducirla.
 # No accedas a datos de terceros ni afectes la disponibilidad del sitio.
-# Respondemos en un máximo de 5 días hábiles.

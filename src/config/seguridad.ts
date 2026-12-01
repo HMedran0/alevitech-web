@@ -47,7 +47,10 @@ export function archivoHeaders(): string {
     [
       bloque("/*", CABECERAS_SEGURIDAD),
       bloque("/_next/static/*", [{ key: "Cache-Control", value: INMUTABLE }]),
-      bloque("/_img/*", [{ key: "Cache-Control", value: INMUTABLE }]),
+      // Sin hash en el nombre: caché de un día y revalidación, no inmutable.
+      bloque("/_img/*", [
+        { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      ]),
     ].join("\n\n") + "\n"
   );
 }

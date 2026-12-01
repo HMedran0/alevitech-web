@@ -50,3 +50,13 @@ describe("validarContacto: límites y otro idioma", () => {
     expect(validarContacto({ ...OK, correo: "x" }, "en").correo).toMatch(/valid email/);
   });
 });
+
+describe("rangos de presupuesto (sin cifras inventadas)", () => {
+  it("quedan como marcadores hasta que el Director los defina", async () => {
+    const { UI } = await import("../src/content/ui");
+    for (const l of ["es", "en"] as const) {
+      const r = UI[l].form.presupuestos.split("|").slice(1);
+      expect(r.every((x: string) => /^\[.+\]$/.test(x))).toBe(true);
+    }
+  });
+});

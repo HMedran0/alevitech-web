@@ -1,4 +1,4 @@
-/** URL pública del sitio. En producción: https://alevitech.com (variable en Vercel). */
+/** URL pública del sitio. En producción: https://alevitech.com (variable de entorno del build en Cloudflare). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://alevitech.com").replace(
   /\/$/,
   "",
