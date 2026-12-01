@@ -1,11 +1,12 @@
 # Estado — alevitech-web
 
-Actualizado: 2026-12-01
+Actualizado: 2026-12-01 (tarde)
 
-- **Hito actual:** H1 — Lanzamiento en alevitech.com (specs 003–008, rama `feat/003-lanzamiento`)
+- **Hito actual:** H2 — Optimización y demos (spec 009, rama `feat/009-optimizacion`); H1 (lanzamiento) cerrado
 - **En línea (2026-12-01):** https://alevitech.com (y www), demo en https://demo-catalogo.alevitech.com — Cloudflare Workers Builds publica en cada push a `main`
 - **Hecho en este hito:** 8 líneas de servicio, datos reales (correo, teléfono, Colombia), marca v2 (aprobada), inglés en `/en`, SEO técnico, cabeceras de seguridad y auditoría, demo de catálogo con pedido por WhatsApp, Email Routing `contacto@` → Gmail del Director y DMARC
 - **Bloqueos:** ninguno técnico. Pendientes del Director: rangos de presupuesto del formulario (`[Rango N]`), política de datos (H-019), verificación en Search Console (guía en `docs/seo/`), precio del servicio de catálogos (kit de ventas)
 - **Pendiente técnico:** activar DNSSEC; desactivar URLs `*.workers.dev` cuando se confirme el dominio; regenerar GIF del loader (H-030)
-- **Próximo paso:** Director prueba la demo desde el celular con el QR y envía un correo de prueba a contacto@alevitech.com
-- **Salud:** 54 pruebas en verde (12 archivos) + 8 de la demo · lint, tipos y build en verde · sin errores de consola en las rutas principales con la CSP activa
+- **Spec 009:** preloader no bloqueante, portafolio sin marcadores (caso real + demos + conceptuales), WhatsApp con contexto, banner en demos, demo de gestión y propuestas 3.1/3.2
+- **Próximo paso:** Director elige propuestas (docs/propuestas/2026-12-demos-e-ia.md); Director prueba la demo desde el celular con el QR y envía un correo de prueba a contacto@alevitech.com
+- **Salud:** 72 pruebas del sitio (14 archivos, incluye el banner compartido) + 22 de la demo de gestión + 8 de la de catálogo · lint, tipos, `astro check` y build en verde

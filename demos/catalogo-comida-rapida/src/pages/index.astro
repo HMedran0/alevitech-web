@@ -33,7 +33,7 @@ let indice = 0;
   </head>
   <body>
     {NEGOCIO.demo && (
-      <p class="demo">Demo de <a href="https://alevitech.com/portafolio">ALEVITECH</a> · negocio ficticio, los pedidos llegan al WhatsApp de ALEVITECH</p>
+      <alevitech-demo-banner demo="catálogo de comida rápida" slug="catalogo" lang="es" nota="Negocio ficticio: los pedidos llegan al WhatsApp de ALEVITECH."></alevitech-demo-banner>
     )}
 
     <header class="hero">
@@ -212,8 +212,7 @@ let indice = 0;
   a { color: var(--rojo-osc); }
   button, input, textarea, select { font: inherit; }
   :focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
-  .demo { margin: 0; padding: 8px 16px; background: var(--tinta); color: #f5e9de; font-size: 13px; text-align: center; }
-  .demo a { color: #ffb4a8; font-weight: 600; }
+  alevitech-demo-banner { min-height: 64px; }
   .hero { padding: 20px 16px 8px; max-width: 980px; margin: 0 auto; }
   .marca { display: flex; gap: 14px; align-items: center; }
   .logo { flex: none; width: 56px; height: 56px; border-radius: 16px; background: var(--rojo); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }

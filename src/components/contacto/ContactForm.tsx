@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useOrigen } from "./useOrigen";
 import { Icon } from "@/components/ui/Icon";
 import { BUSINESS, buildWhatsAppLink } from "@/config/business";
 import { servicios, type ServicioSlug } from "@/content/servicios";
 import { t } from "@/content/ui";
 import {
+  opcionesPresupuesto,
   LIMITES,
   resumenContacto,
   validarContacto,
@@ -24,7 +26,7 @@ const ETIQUETA = "flex flex-col gap-2 text-sm font-medium text-texto-2";
  */
 export function ContactForm({ lang = "es" }: { lang?: Lang }) {
   const F = t(lang).form;
-  const presupuestos = F.presupuestos.split("|");
+  const presupuestos = opcionesPresupuesto(F.presupuestos);
   const lista = servicios(lang);
   const nombres = Object.fromEntries(lista.map((s) => [s.slug, s.nombre]));
   const [datos, setDatos] = useState<DatosContacto>({
@@ -33,12 +35,14 @@ export function ContactForm({ lang = "es" }: { lang?: Lang }) {
     telefono: "",
     empresa: "",
     servicios: [],
-    presupuesto: presupuestos[0],
+    presupuesto: presupuestos[0] ?? "",
     mensaje: "",
     acepta: false,
   });
   const [errores, setErrores] = useState<ErroresContacto>({});
   const [listo, setListo] = useState(false);
+  // Contexto del botón que trajo al visitante (spec 009 · 3.3).
+  const origen = useOrigen();
 
   const set = <K extends keyof DatosContacto>(k: K, v: DatosContacto[K]) =>
     setDatos((d) => ({ ...d, [k]: v }));
@@ -71,9 +75,12 @@ export function ContactForm({ lang = "es" }: { lang?: Lang }) {
         <div className="flex flex-wrap gap-3">
           <a
             href={buildWhatsAppLink(
-              lang === "en" ? "CONTACTFORM" : "FORMULARIO",
-              `\n${resumen}`,
-              lang,
+              `${lang === "en" ? "contactform" : "formulario"}-${origen.origen ?? ""}`,
+              {
+                tema: datos.servicios.map((x) => nombres[x] ?? x).join(", ") || origen.tema,
+                extra: resumen,
+                lang,
+              },
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -195,18 +202,20 @@ export function ContactForm({ lang = "es" }: { lang?: Lang }) {
         </div>
         {err("servicios")}
       </fieldset>
-      <label className={ETIQUETA}>
-        {F.presupuesto}
-        <select
-          className={CAMPO}
-          value={datos.presupuesto}
-          onChange={(e) => set("presupuesto", e.target.value)}
-        >
-          {presupuestos.map((p) => (
-            <option key={p}>{p}</option>
-          ))}
-        </select>
-      </label>
+      {presupuestos.length > 0 ? (
+        <label className={ETIQUETA}>
+          {F.presupuesto}
+          <select
+            className={CAMPO}
+            value={datos.presupuesto}
+            onChange={(e) => set("presupuesto", e.target.value)}
+          >
+            {presupuestos.map((p) => (
+              <option key={p}>{p}</option>
+            ))}
+          </select>
+        </label>
+      ) : null}
       <label className={ETIQUETA}>
         {F.mensaje}
         <textarea

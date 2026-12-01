@@ -1,7 +1,8 @@
+import { WhatsAppContexto } from "@/components/contacto/WhatsAppContexto";
 import { ContactForm } from "@/components/contacto/ContactForm";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Eyebrow } from "@/components/ui/SectionHeader";
-import { BUSINESS, buildWhatsAppLink } from "@/config/business";
+import { BUSINESS } from "@/config/business";
 import { t } from "@/content/ui";
 import type { Lang } from "@/lib/i18n";
 
@@ -59,14 +60,12 @@ export function ContactoView({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <a
-            href={buildWhatsAppLink(lang === "en" ? "CONTACT" : "CONTACTO", undefined, lang)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WhatsAppContexto
+            lang={lang}
             className="border-borde text-texto hover:border-cian flex min-h-13.5 items-center justify-center gap-2.5 rounded-2xl border font-semibold"
           >
             <Icon name="whatsapp" /> {T.comun.whatsapp}
-          </a>
+          </WhatsAppContexto>
         </aside>
       </section>
     </>

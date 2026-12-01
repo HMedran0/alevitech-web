@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NAV_IDS, t } from "@/content/ui";
 import { ruta } from "@/lib/i18n";
+import { conOrigen } from "@/lib/origen";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { esActiva, useLang } from "./useLang";
@@ -44,7 +45,7 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
           <Link
-            href={ruta("contacto", lang)}
+            href={conOrigen(ruta("contacto", lang), "cabecera")}
             className="bg-cian text-tinta hover:bg-cian-claro inline-flex min-h-11 items-center rounded-full px-5.5 text-[15px] font-semibold"
           >
             {T.header.cta}

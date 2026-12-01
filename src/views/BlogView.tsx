@@ -18,6 +18,7 @@ import {
   relacionados,
 } from "@/lib/blog";
 import { LOCALE, ruta, rutaArticulo, type Lang } from "@/lib/i18n";
+import { conOrigen } from "@/lib/origen";
 import { buildPageMetadata, serializarJsonLd } from "@/lib/seo";
 
 function Migas({ lang, actual }: { lang: Lang; actual?: string }) {
@@ -76,7 +77,9 @@ export function BlogListaView({ lang }: { lang: Lang }) {
         </ul>
       </section>
       <CtaBanda tono="cian" titulo={B.ctaTitulo} texto={B.ctaTexto}>
-        <ButtonLink href={ruta("contacto", lang)}>{t(lang).comun.conversemos}</ButtonLink>
+        <ButtonLink href={conOrigen(ruta("contacto", lang), "blog")}>
+          {t(lang).comun.conversemos}
+        </ButtonLink>
       </CtaBanda>
     </>
   );
@@ -206,7 +209,9 @@ export function ArticuloView({ slug, lang }: { slug: string; lang: Lang }) {
       ) : null}
 
       <CtaBanda tono="cian" titulo={T.blog.ctaArtTitulo} texto={T.blog.ctaArtTexto}>
-        <ButtonLink href={ruta("contacto", lang)}>{T.comun.conversemos}</ButtonLink>
+        <ButtonLink href={conOrigen(ruta("contacto", lang), "blog")}>
+          {T.comun.conversemos}
+        </ButtonLink>
         <ButtonLink href={ruta("blog", lang)} variant="secundario">
           {T.blog.mas}
         </ButtonLink>

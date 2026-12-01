@@ -4,7 +4,10 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeader";
 import { servicios } from "@/content/servicios";
 import { t } from "@/content/ui";
+import { Icon } from "@/components/ui/Icon";
+import { buildWhatsAppLink } from "@/config/business";
 import { ruta, type Lang } from "@/lib/i18n";
+import { conOrigen } from "@/lib/origen";
 
 export function ServiciosView({ lang }: { lang: Lang }) {
   const S = t(lang).servicios;
@@ -87,13 +90,21 @@ export function ServiciosView({ lang }: { lang: Lang }) {
                   ))}
                 </ul>
               ) : null}
+              <a
+                href={buildWhatsAppLink(`servicios-${s.slug}`, { tema: s.nombre, lang })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-borde text-texto hover:border-cian mt-2 inline-flex min-h-12 items-center gap-2.5 self-start rounded-full border px-5 font-semibold"
+              >
+                <Icon name="whatsapp" /> {S.cotizar}
+              </a>
             </div>
           </section>
         );
       })}
 
       <CtaBanda titulo={S.ctaTitulo} texto={S.ctaTexto}>
-        <ButtonLink href={ruta("contacto", lang)}>{S.ctaBoton}</ButtonLink>
+        <ButtonLink href={conOrigen(ruta("contacto", lang), "servicios")}>{S.ctaBoton}</ButtonLink>
       </CtaBanda>
     </>
   );

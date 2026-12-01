@@ -28,19 +28,23 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-  demo-catalogo:
+  demos:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        demo: [catalogo-comida-rapida, gestion-pyme]
     defaults:
       run:
-        working-directory: demos/catalogo-comida-rapida
+        working-directory: demos/${{ matrix.demo }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: demos/catalogo-comida-rapida/package-lock.json
+          cache-dependency-path: demos/${{ matrix.demo }}/package-lock.json
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
+      - run: npx astro check
       - run: npm test
       - run: npm run build

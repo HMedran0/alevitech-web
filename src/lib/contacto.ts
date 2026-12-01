@@ -94,8 +94,17 @@ export function resumenContacto(
     d.telefono.trim() ? `${L.t}: ${d.telefono.trim()}` : "",
     d.empresa.trim() ? `${L.e}: ${d.empresa.trim()}` : "",
     `${L.s}: ${d.servicios.map((s) => nombresServicio[s] ?? s).join(", ")}`,
-    `${L.p}: ${d.presupuesto}`,
+    d.presupuesto.trim() ? `${L.p}: ${d.presupuesto}` : "",
     `${L.m}: ${d.mensaje.trim()}`,
   ];
   return lineas.filter(Boolean).join("\n");
+}
+
+/**
+ * Rangos de presupuesto publicables: descarta los marcadores `[Rango N]` que el Director aún no define.
+ * Si solo queda la opción neutra ("Aún no lo sé"), devuelve [] y el formulario oculta el campo.
+ */
+export function opcionesPresupuesto(texto: string): string[] {
+  const reales = texto.split("|").filter((o) => o.trim() && !/^\[.*\]$/.test(o.trim()));
+  return reales.length > 1 ? reales : [];
 }

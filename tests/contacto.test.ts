@@ -52,6 +52,16 @@ describe("validarContacto: límites y otro idioma", () => {
 });
 
 describe("rangos de presupuesto (sin cifras inventadas)", () => {
+  it("oculta el campo mientras solo haya marcadores", async () => {
+    const { opcionesPresupuesto } = await import("../src/lib/contacto");
+    expect(opcionesPresupuesto("Aún no lo sé|[Rango 1]|[Rango 2]")).toEqual([]);
+    expect(opcionesPresupuesto("Aún no lo sé|Hasta 5 M|Más de 5 M")).toEqual([
+      "Aún no lo sé",
+      "Hasta 5 M",
+      "Más de 5 M",
+    ]);
+  });
+
   it("quedan como marcadores hasta que el Director los defina", async () => {
     const { UI } = await import("../src/content/ui");
     for (const l of ["es", "en"] as const) {

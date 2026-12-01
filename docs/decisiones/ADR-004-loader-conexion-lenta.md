@@ -1,7 +1,7 @@
 # ADR-004: Indicador de carga para conexiones lentas
 
 - Fecha: 2026-11-30
-- Estado: aceptada
+- Estado: aceptada; umbral actualizado por la spec 009 (2026-12-01)
 
 ## Contexto
 
@@ -21,3 +21,10 @@ Mostrarlo siempre durante X segundos (descartado: retrasa a todos); depender sol
 ## Consecuencias
 
 Verificado con Playwright retrasando las imágenes: el loader aparece y desaparece al terminar la carga. Los originales (SVG animado, GIF y fragmento HTML independiente) están en `assets/marca/loader/`.
+
+## Actualización 2026-12-01 (spec 009)
+
+El preloader aparecía en conexiones normales porque esperaba al evento `load` (todas las imágenes)
+con un umbral de 350 ms. Ahora solo se muestra si el documento no está listo (`DOMContentLoaded`) a
+los **2,5 s**, y se oculta en cuanto lo está. Se retiró la activación inmediata en 2G / ahorro de
+datos: en esas redes el umbral de 2,5 s ya la dispara. Pruebas: `tests/preloader.test.ts`.
