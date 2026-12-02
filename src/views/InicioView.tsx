@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Diagnostico } from "@/components/secciones/Diagnostico";
+import { HeroVideo } from "@/components/secciones/HeroVideo";
 import { TipoProyecto } from "@/components/portafolio/TipoProyecto";
 import Link from "next/link";
 import { CtaBanda } from "@/components/secciones/CtaBanda";
@@ -49,15 +50,7 @@ export function InicioView({ lang }: { lang: Lang }) {
           </ul>
         </div>
         <div className="min-w-0 flex-[1_1_480px]">
-          <Image
-            src="/images/hero/hero-a-3d.png"
-            alt={I.heroAlt}
-            width={1800}
-            height={1350}
-            priority
-            sizes="(min-width: 1240px) 600px, (min-width: 960px) 50vw, 100vw"
-            className="hero-img h-auto w-full"
-          />
+          <HeroVideo alt={I.heroAlt} />
         </div>
       </section>
 

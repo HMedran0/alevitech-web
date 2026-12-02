@@ -31,3 +31,4 @@
 | H-033 | Como prospecto quiero probar una demo de gestión y cotizar algo similar desde cualquier demo                                                                                | completo | alta      | hecho     | 009                   |
 | H-034 | Demos por industria: agenda (A), cotizador por medidas (B), rastreo de órdenes (C)                                                                                          | estándar | media     | propuesta | 009 · docs/propuestas |
 | H-035 | Micro-interacciones de IA: diagnóstico (1), asistente con IA (2), mensaje → pedido (3)                                                                                      | completo | media     | propuesta | 009 · docs/propuestas |
+| H-036 | Como visitante quiero ver el isotipo 3D girando en el hero del inicio | estándar | alta | hecho (pendiente publicar) | 011 |
