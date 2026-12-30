@@ -1,7 +1,7 @@
 /**
  * Lógica pura del banner de conversión de las demos (spec 009 · 2.2). Sin DOM, con pruebas.
  */
-export const WHATSAPP_ALEVITECH = "573218050211";
+export const WHATSAPP_ALEVITECH = "573106705599";
 
 export type Idioma = "es" | "en";
 

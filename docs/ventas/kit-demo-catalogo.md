@@ -1,7 +1,7 @@
 # Kit de ventas — Demo de catálogo con pedido por WhatsApp
 
 Demo: **Brasa Norte** (negocio ficticio de comidas rápidas) · Código: `demos/catalogo-comida-rapida/`
-Los pedidos de la demo llegan al WhatsApp de ALEVITECH (+57 321 805 0211), así el prospecto ve el
+Los pedidos de la demo llegan al WhatsApp de ALEVITECH (+57 310 670 5599), así el prospecto ve el
 mensaje real en tu teléfono.
 
 ## 1. Stack gratuito ideal

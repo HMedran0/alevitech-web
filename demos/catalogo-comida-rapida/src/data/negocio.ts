@@ -7,7 +7,7 @@ export const NEGOCIO = {
   tipo: "Comidas rápidas",
   lema: "Hamburguesas, perros y salchipapas hechos al momento",
   demo: true,
-  whatsapp: "573218050211",
+  whatsapp: "573106705599",
   /** Valor del domicilio en pesos; 0 si es gratis. */
   domicilio: 3000,
   /** Pedido mínimo para domicilio, en pesos. */

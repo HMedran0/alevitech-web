@@ -1,5 +1,6 @@
 /**
- * ÚNICA fuente de datos de la empresa (spec 004). Datos confirmados por el Director el 2026-11-30.
+ * ÚNICA fuente de datos de la empresa (spec 004). Datos confirmados por el Director el 2026-11-30;
+ * teléfono y WhatsApp corporativos desde el 2026-12-30.
  * No inventar datos: si falta uno, se deja vacío y la interfaz lo oculta.
  */
 export const BUSINESS = {
@@ -12,9 +13,9 @@ export const BUSINESS = {
     "Desarrollo de software, inteligencia artificial y contenido digital 3D para empresas que quieren crecer con tecnología.",
   /** Reenvío gratuito a la bandeja del Director con Cloudflare Email Routing (docs/specs/004-datos-dominio). */
   email: "contacto@alevitech.com",
-  phoneDisplay: "+57 321 805 0211",
+  phoneDisplay: "+57 310 670 5599",
   /** Formato internacional sin "+" ni espacios, para wa.me y tel:. */
-  whatsapp: "573218050211",
+  whatsapp: "573106705599",
   /** Sin oficina física por ahora: solo el país (decisión del Director). */
   address: "Colombia",
   addressEn: "Colombia",
