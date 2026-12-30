@@ -20,3 +20,4 @@ fecha,spec,tarea,carril,estimado_h,real_h,retrabajos,defectos_post
 2026-12-01,010,T1-T3 diagnóstico en 30 segundos,estándar,4,0.8,1,0
 2026-12-02,011,T1-T5 hero 3D en video,estándar,3,1.2,1,0
 2026-12-30,004,cambio del número de contacto,rápido,0.2,0.1,0,0
+2026-12-30,008,saltos al desplazar la demo de catálogo,rápido,0.2,0.1,0,1
