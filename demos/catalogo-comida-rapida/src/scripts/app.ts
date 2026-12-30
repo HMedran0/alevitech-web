@@ -180,6 +180,14 @@ form.addEventListener("submit", (e) => {
 
 // Categoría activa al desplazarse
 const enlaces = [...document.querySelectorAll<HTMLAnchorElement>(".cat")];
+const franja = $(".cats ul");
+// Mueve solo la franja horizontal. scrollIntoView aquí también desplazaba la página: la franja es
+// sticky y queda dentro del scroll-padding-top, así que el navegador «corregía» hacia arriba.
+const centrarEnFranja = (a: HTMLElement) => {
+  const f = franja.getBoundingClientRect();
+  const r = a.getBoundingClientRect();
+  franja.scrollBy({ left: r.left + r.width / 2 - (f.left + f.width / 2) });
+};
 const obs = new IntersectionObserver(
   (entradas) => {
     for (const en of entradas) {
@@ -187,7 +195,7 @@ const obs = new IntersectionObserver(
       for (const a of enlaces) {
         const activa = a.dataset.cat === en.target.id;
         a.classList.toggle("activa", activa);
-        if (activa) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (activa) centrarEnFranja(a);
       }
     }
   },
