@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cambiarCantidad, formatoCOP, mensajeWhatsApp, totales, urlWhatsApp, validarPedido, type Linea } from "../src/lib/pedido";
 
-const CFG = { nombre: "Brasa Norte", whatsapp: "573218050211", domicilio: 3000, minimoDomicilio: 15000, demo: true };
+const CFG = { nombre: "Brasa Norte", whatsapp: "573106705599", domicilio: 3000, minimoDomicilio: 15000, demo: true };
 const L: Linea[] = [
   { id: "h", nombre: "Hamburguesa clásica", precio: 16000, cantidad: 2 },
   { id: "b", nombre: "Limonada natural", precio: 6000, cantidad: 1 },
@@ -53,6 +53,6 @@ describe("mensaje de WhatsApp", () => {
     expect(m).toMatch(/\*Nombre:\* Ana\n🛵/);
   });
   it("arma el enlace wa.me con el texto codificado", () => {
-    expect(urlWhatsApp("+57 321 805 0211", "hola mundo")).toBe("https://wa.me/573218050211?text=hola%20mundo");
+    expect(urlWhatsApp("+57 310 670 5599", "hola mundo")).toBe("https://wa.me/573106705599?text=hola%20mundo");
   });
 });

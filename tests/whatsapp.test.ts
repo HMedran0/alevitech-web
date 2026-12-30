@@ -5,7 +5,7 @@ const texto = (url: string) => decodeURIComponent(new URL(url).searchParams.get(
 
 describe("buildWhatsAppLink (spec 009 · 3.3)", () => {
   it("apunta al WhatsApp de la empresa", () => {
-    expect(buildWhatsAppLink("inicio")).toMatch(/^https:\/\/wa\.me\/573218050211\?text=/);
+    expect(buildWhatsAppLink("inicio")).toMatch(/^https:\/\/wa\.me\/573106705599\?text=/);
   });
 
   it("normaliza el código de origen (mayúsculas, sin tildes ni símbolos)", () => {

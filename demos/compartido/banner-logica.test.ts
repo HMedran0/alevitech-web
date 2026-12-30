@@ -6,7 +6,7 @@ const texto = (url: string) => new URL(url).searchParams.get("text");
 describe("banner de conversión de las demos (spec 009 · 2.2)", () => {
   it("el botón abre WhatsApp de ALEVITECH con la demo en el mensaje", () => {
     const url = enlaceCotizar("catálogo de comida rápida", "catalogo");
-    expect(url.startsWith("https://wa.me/573218050211?text=")).toBe(true);
+    expect(url.startsWith("https://wa.me/573106705599?text=")).toBe(true);
     expect(texto(url)).toBe(
       "Hola ALEVITECH, me interesa cotizar un proyecto de una solución como la demo de catálogo de comida rápida. (ref. DEMOCATALOGO)",
     );
